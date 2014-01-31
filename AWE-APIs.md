@@ -1,6 +1,5 @@
 
-
-**Job management APIs**
+# **Job management APIs**
 
 Job submission
 
@@ -37,7 +36,6 @@ curl -X PUT http://<awe_api_url>/job/<job_id>?suspend
 Resume a suspended job
 
 curl -X PUT http://<awe_api_url>/job/<job_id>?resume
-
 		
 Resume all the suspended jobs in the queue	
 
@@ -65,7 +63,7 @@ curl -X PUT http://<awe_api_url>/job/<job_id>?zombie
 
 
 
-**Workunit APIs**
+# **Workunit APIs**
 
 view a workunit (Highlighted ones are called only by awe-clients)
 
@@ -79,14 +77,13 @@ client checkout workunit
 
 curl -X GET http://<awe_api_url>/work?client=<client_id>
 
-
 client update workunit status (with optional logs/reports in files)
 
 curl -X GET [-F perf=@perf_log] [-F notes=notes_file] http://<awe_api_url>/work/<work_id>?status=<new_status>&client=<client_id>&report
 
 
 
-**Client management APIs:**
+# **Client management APIs:**
 
 Register a new client
 
