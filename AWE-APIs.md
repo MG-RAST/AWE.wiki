@@ -1,5 +1,9 @@
+1. Job management APIs
+2. Workunit related APIs
+3. Client management APIs
 
-# **Job management APIs**
+
+# 1. Job management APIs
 
 Job submission
 
@@ -63,7 +67,7 @@ curl -X PUT http://<awe_api_url>/job/<job_id>?zombie
 
 
 
-# **Workunit APIs**
+# 2. Workunit APIs
 
 view a workunit (Highlighted ones are called only by awe-clients)
 
@@ -83,7 +87,7 @@ curl -X GET [-F perf=@perf_log] [-F notes=notes_file] http://<awe_api_url>/work/
 
 
 
-# **Client management APIs:**
+# 3. Client management APIs:
 
 Register a new client
 
