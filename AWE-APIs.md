@@ -68,21 +68,21 @@
 
 # 2. Workunit APIs
 
-view a workunit (Highlighted ones are called only by awe-clients)
+* view a workunit (Highlighted ones are called only by awe-clients)
 
-curl -X GET http://<awe_api_url>/work/<work_id>
+<code>curl -X GET http://\<awe_api_url\>/work/\<work_id\></code>
 
-client request data token for the specific workunit
+* client request data token for the specific workunit
 
-curl -X GET http://<awe_api_url>/work/<work_id>?datatoken&client=<client_id>
+<code>curl -X GET http://\<awe_api_url\>/work/\<work_id\>?datatoken&client=\<client_id\></code>
 
-client checkout workunit
+* client checkout workunit
 
-curl -X GET http://<awe_api_url>/work?client=<client_id>
+<code>curl -X GET http://\<awe_api_url\>/work?client=\<client_id\></code>
 
-client update workunit status (with optional logs/reports in files)
+* client update workunit status (with optional logs/reports in files)
 
-curl -X GET [-F perf=@perf_log] [-F notes=notes_file] http://<awe_api_url>/work/<work_id>?status=<new_status>&client=<client_id>&report
+<code>curl -X GET [-F perf=@perf_log] [-F notes=notes_file] http://\<awe_api_url\>/work/\<work_id\>?status=\<new_status\>&client=\<client_id\>&report</code>
 
 
 
