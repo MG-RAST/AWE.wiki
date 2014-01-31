@@ -4,17 +4,17 @@
 
 # 1. Job management APIs
 
-**Job submission**
+* Job submission
 
 <code>curl -X POST -F upload=@job_script http://\<awe_api_url\>/job</code>
 
-**Show all jobs**
+* Show all jobs
 
-<code>curl -X GET http://awe_api_url/job</code>
+<code>curl -X GET http://\<awe_api_url\>/job</code>
 
-**Show recent <int> number of jobs (sorted by job submission time), recent can be combined with other GET /job APIs**
+* Show recent \<int\> number of jobs (sorted by job submission time), recent can be combined with other GET /job APIs
 
-curl -X GET http://<awe_api_url>/job?recent=<i>
+<code>curl -X GET http://\<awe_api_url\>/job?recent=\<i\></code>
 
 Show all active jobs in the queue
 
