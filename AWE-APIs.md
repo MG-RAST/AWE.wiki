@@ -7,11 +7,11 @@
 
 **Job submission**
 
-curl -X POST -F upload=@job_script http://<awe_api_url>/job
+<code>curl -X POST -F upload=@job_script http://<awe_api_url>/job</code>
 
 **Show all jobs**
 
-curl -X GET http://<awe_api_url>/job
+<code>curl -X GET http://<awe_api_url>/job</code>
 
 **Show recent <int> number of jobs (sorted by job submission time), recent can be combined with other GET /job APIs**
 
