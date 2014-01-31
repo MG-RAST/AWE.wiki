@@ -1,6 +1,6 @@
 1. [[Job management APIs|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-1-job-management-apis]]
-2. [[Workunit related API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-1-job-management-apis]]
-3. Client management APIs
+2. [[Workunit related API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-2-workunit-apis]]
+3. [[Client management API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-3-client-management-apis]]
 
 
 ### 1. Job management APIs
