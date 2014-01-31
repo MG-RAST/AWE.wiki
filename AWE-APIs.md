@@ -16,53 +16,53 @@
 
 <code>curl -X GET http://\<awe_api_url\>/job?recent=\<i\></code>
 
-Show all active jobs in the queue
+* Show all active jobs in the queue
 
-curl -X GET http://<awe_api_url>/job?active
+<code>curl -X GET http://\<awe_api_url\>/job?active</code>
 
-Show all suspended jobs in the queue
+* Show all suspended jobs in the queue
 
-curl -X GET http://<awe_api_url>/job?suspend
+<code>curl -X GET http://\<awe_api_url\>/job?suspend</code>
 
-Show one job with specific job id
+* Show one job with specific job id
 
-curl -X GET http://<awe_api_url>/job/<job_id>
+<code>curl -X GET http://\<awe_api_url\>/job/<job_id></code>
 
-Query jobs by fields
+* Query jobs by fields
 
-curl -X GET http://<awe_api_url>/job?query&state=<in-progress|completed>&info.project=xxx&info.user=xxx&...
+<code>curl -X GET http://\<awe_api_url\>/job?query&state=\<in-progress|completed\>&info.project=xxx&info.user=xxx&...</code>
 
-Suspend an in-progress job
+* Suspend an in-progress job
 
-curl -X PUT http://<awe_api_url>/job/<job_id>?suspend
+<code>curl -X PUT http://\<awe_api_url\>/job/<job_id>?suspend</code>
 
-Resume a suspended job
+* Resume a suspended job
 
-curl -X PUT http://<awe_api_url>/job/<job_id>?resume
+<code>curl -X PUT http://\<awe_api_url\>/job/<job_id>?resume</code>
 		
-Resume all the suspended jobs in the queue	
+* Resume all the suspended jobs in the queue	
 
-curl -X PUT http://<awe_api_url>/job?resumeall
+<code>curl -X PUT http://\<awe_api_url\>/job?resumeall</code>
 
-Re-submit a job from mongodb
+* Re-submit a job from mongodb
 
-curl -X PUT http://<awe_api_url>/job/<job_id>?resubmit
+<code>curl -X PUT http://\<awe_api_url\>/job/<job_id>?resubmit</code>
 
-Recompute a job from task i, the downstream tasks of i will all be recomputed
+* Recompute a job from task i, the downstream tasks of i will all be recomputed
 
-curl -X PUT http://<awe_api_url>/job/<job_id>?recompute=<int>
+<code>curl -X PUT http://<awe_api_url>/job/\<job_id\>?recompute=\<int\></code>
 
-Change the clientgroup attribute of the job
+* Change the clientgroup attribute of the job
 
-curl -X PUT http://<awe_api_url>/job/<job_id>?clientgroup=<new_cliengroup>
+<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?clientgroup=\<new_cliengroup\></code>
 
-Delete all suspended jobs
+* Delete all suspended jobs
 
-curl -X PUT http://<awe_api_url>/job/<job_id>?suspend
+<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?suspend</code>
 
-Delete all zombie jobs (“in-progress” jobs in mongodb but not in the queue)
+* Delete all zombie jobs (“in-progress” jobs in mongodb but not in the queue)
 			
-curl -X PUT http://<awe_api_url>/job/<job_id>?zombie
+<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?zombie</code>
 
 
 
