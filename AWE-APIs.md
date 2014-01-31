@@ -88,38 +88,38 @@
 
 # 3. Client management APIs:
 
-Register a new client
+* Register a new client
 
-curl -X POST -F profile=@clientprofile http://<awe_api_url>/client
+<code>curl -X POST -F profile=@clientprofile http://\<awe_api_url\>/client</code>
 
-View all clients
+* View all clients
 
-curl -X GET http://<awe_api_url>/client
+<code>curl -X GET http://\<awe_api_url\>/client</code>
 
-View all busy clients
+* View all busy clients
 
-curl -X GET http://<awe_api_url>/client?busy
+<code>curl -X GET http://\<awe_api_url\>/client?busy</code>
 
-View a client
+* View a client
 
-curl -X GET http://<awe_api_url>/client/<client_id>
+<code>curl -X GET http://\<awe_api_url\>/client/\<client_id\></code>
 
-Client sends heartbeat to server
+* Client sends heartbeat to server
 
-curl -X GET http://<awe_api_url>/client/<client_id>?heartbeat
+<code>curl -X GET http://\<awe_api_url\>/client/\<client_id\>?heartbeat</code>
 
-Suspend all the clients
+* Suspend all the clients
 
-curl -X PUT http://<awe_api_url>/client?suspendall
+<code>curl -X PUT http://\<awe_api_url\>/client?suspendall</code>
 
-Resume all suspended clients
+* Resume all suspended clients
 
-curl -X PUT http://<awe_api_url>/client?resumeall
+<code>curl -X PUT http://\<awe_api_url\>/client?resumeall</code>
 
-Suspend a client
+* Suspend a client
 
-curl -X PUT http://<awe_api_url>/client/<client_id>?suspend
+<code>curl -X PUT http://\<awe_api_url\>/client/\<client_id>?suspend</code>
 
-Resume a client
+* Resume a client
 
-curl -X PUT http://<awe_api_url>/client/<client_id>?resume
+<code>curl -X PUT http://\<awe_api_url\>/client/\<client_id\>?resume</code>
