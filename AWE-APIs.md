@@ -2,16 +2,15 @@
 2. Workunit related APIs
 3. Client management APIs
 
-
 # 1. Job management APIs
 
 **Job submission**
 
-<code>curl -X POST -F upload=@job_script http://<awe_api_url>/job</code>
+<code>curl -X POST -F upload=@job_script http://\<awe_api_url\>/job</code>
 
 **Show all jobs**
 
-<code>curl -X GET http://<awe_api_url>/job</code>
+<code>curl -X GET http://awe_api_url/job</code>
 
 **Show recent <int> number of jobs (sorted by job submission time), recent can be combined with other GET /job APIs**
 
