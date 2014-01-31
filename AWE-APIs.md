@@ -1,13 +1,8 @@
-1. [[Job management APIs|#job_apis]]
+1. [[Job management APIs|#wiki-1-job-management-apis]]
 2. [[Workunit related APIs#2. Workunit APIs]]
 3. Client management APIs
 
-[#myAnchor]
-[Jump to Anchor|#myAnchor]
-[Jump to Anchor|#myAnchor|Jump to my bookmark]
 
-[anchor:job_apis]
-[#job_apis]
 ### 1. Job management APIs
 
 * Job submission
