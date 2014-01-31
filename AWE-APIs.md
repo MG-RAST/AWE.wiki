@@ -27,7 +27,7 @@
 
 * Show one job with specific job id
 
-<code>curl -X GET http://\<awe_api_url\>/job/<job_id></code>
+<code>curl -X GET http://\<awe_api_url\>/job/\<job_id\></code>
 
 * Query jobs by fields
 
