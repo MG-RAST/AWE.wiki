@@ -2,7 +2,7 @@
 2. Workunit related APIs
 3. Client management APIs
 
-## 1. Job management APIs
+### 1. Job management APIs
 
 * Job submission
 
@@ -66,7 +66,7 @@
 
 
 
-# 2. Workunit APIs
+### 2. Workunit APIs
 
 * view a workunit (Highlighted ones are called only by awe-clients)
 
@@ -86,7 +86,7 @@
 
 
 
-# 3. Client management APIs:
+### 3. Client management APIs:
 
 * Register a new client
 
