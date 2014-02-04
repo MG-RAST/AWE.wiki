@@ -63,7 +63,7 @@
 
 * Delete all zombie jobs (“in-progress” jobs in mongodb but not in the queue)
 			
-<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?zombie</code>
+<code>curl -X PUT http://\<awe_api_url\>/job?zombie</code>
 
 
 
