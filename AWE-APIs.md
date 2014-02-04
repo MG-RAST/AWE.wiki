@@ -85,7 +85,13 @@
 
 <code>curl -X GET [-F perf=@perf_log] [-F notes=notes_file] http://\<awe_api_url\>/work/\<work_id\>?status=\<new_status\>&client=\<client_id\>&report</code>
 
+* view stdout of one workunit
 
+<code>curl -X GET http://\<awe_api_url\>/work/\<work_id\>?report=stdout</code>
+
+* view stderr of one workunit
+
+<code>curl -X GET http://\<awe_api_url\>/work/\<work_id\>?report=stderr</code>
 
 ### 3. Client management APIs:
 
