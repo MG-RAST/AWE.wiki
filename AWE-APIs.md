@@ -51,7 +51,7 @@
 
 * Recompute a job from task i, the downstream tasks of i will all be recomputed
 
-<code>curl -X PUT http://<awe_api_url>/job/\<job_id\>?recompute=\<int\></code>
+<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?recompute=\<int\></code>
 
 * Change the clientgroup attribute of the job
 
