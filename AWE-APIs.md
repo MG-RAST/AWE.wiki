@@ -35,11 +35,11 @@
 
 * Suspend an in-progress job
 
-<code>curl -X PUT http://\<awe_api_url\>/job/<job_id>?suspend</code>
+<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?suspend</code>
 
 * Resume a suspended job
 
-<code>curl -X PUT http://\<awe_api_url\>/job/<job_id>?resume</code>
+<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?resume</code>
 		
 * Resume all the suspended jobs in the queue	
 
@@ -47,7 +47,7 @@
 
 * Re-submit a job from mongodb
 
-<code>curl -X PUT http://\<awe_api_url\>/job/<job_id>?resubmit</code>
+<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?resubmit</code>
 
 * Recompute a job from task i, the downstream tasks of i will all be recomputed
 
