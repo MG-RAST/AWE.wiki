@@ -1,0 +1,3 @@
+This doc explains the meaning and default values of the fields in awe config files (server and client).
+
+coming soon...
