@@ -1,66 +1,14 @@
 # Job
 
+| Attribute     | Type     | Json string | Values | Notes    |
+| ------------- | -------- | ----------- | ------ | -------- |
+| **Id**       | string | id | e.g. c779a7f7-953d-4079-8388-591ee2065bad | uuid |
+| **Jid**      | string | jid | e.g. 12367 | incremental job id  per awe-server domain |
+| **Info** | \*Info      |   info |   | job info |
+| **Tasks** | []\*Task   |   tasks |   |an array of task struct |
+| **State** | string     |   state | **init**: initial state at job submission<br />**queued**:parsed and waiting in queue<br />**in-progress**:at least one workunit is out<br />**completed**: all tasks done<br />**suspend**: paused for failure or manually<br />**deleted**: manually removed||
+| **Registered** | bool     |   registered |**true**: in the queue (in memory) <br />**false**: in mongodb only  |  |
+| **RemainTasks** | int      |   remaintasks |0 -- len(Tasks)   | number of tasks not done |
+| **UpdateTime** | time.Time      |   updatetime |e.g."2014-02-09T15:43:40.574Z"  | timestamp for last state update |
+| **Notes** | string      |   notes |e.g."job suspended for xxx reason"  | notes for last state update |
 
-<code>type Job struct {
-	Id          string    `bson:"id" json:"id"`
-	Jid         string    `bson:"jid" json:"jid"`
-	Info        *Info     `bson:"info" json:"info"`
-	Tasks       []*Task   `bson:"tasks" json:"tasks"`
-	Script      script    `bson:"script" json:"-"`
-	State       string    `bson:"state" json:"state"`
-	Registered  bool      `bson:"-" json:"registered"` //job in memory (not only in mongodb) (assigned on the fly, db value meaningless)
-	RemainTasks int       `bson:"remaintasks" json:"remaintasks"`
-	UpdateTime  time.Time `bson:"updatetime" json:"updatetime"`
-	Notes       string    `bson:"notes" json:"notes"`
-}
-</code>
-
-
-
-{| class="wikitable"
-|-
-! Attribute
-! Type
-! Meaning
-! value set or example
-|-
-| Id
-| string
-| unique uuid for jobs
-| e.g. c779a7f7-953d-4079-8388-591ee2065bad
-|-
-| Jid
-| int
-| incremental job id
-| 12578
-|}
-
-
-{| class="wikitable"
-|-
-! Header 1
-! Header 2
-! Header 3
-|-
-| row 1, cell 1
-| row 1, cell 2
-| row 1, cell 3
-|-
-| row 2, cell 1
-| row 2, cell 2
-| row 2, cell 3
-|}
-
-* **Id**: uuid, unique universally
-
-* **Jid**: incremental job id, unique within one awe-server
-
-* **Info**: basic job information, see description below.
-
- []*Task   `bson:"tasks" json:"tasks"`
-	Script      script    `bson:"script" json:"-"`
-	State       string    `bson:"state" json:"state"`
-	Registered  bool      `bson:"-" json:"registered"` //job in memory (not only in mongodb) (assigned on the fly, db value meaningless)
-	RemainTasks int       `bson:"remaintasks" json:"remaintasks"`
-	UpdateTime  time.Time `bson:"updatetime" json:"updatetime"`
-	Notes       string    `bson:"notes" json:"notes"`
