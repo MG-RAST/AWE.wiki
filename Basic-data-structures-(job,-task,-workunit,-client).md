@@ -12,6 +12,25 @@
 | **UpdateTime** | time.Time      |   updatetime |e.g."2014-02-09T15:43:40.574Z"  | timestamp for last state update |
 | **Notes** | string      |   notes |e.g."job suspended for xxx reason"  | notes for last state update |
 
+# Task
+
+| Attribute     | Type     | Json string | Values | Notes    |
+| ------------- | -------- | ----------- | ------ | -------- |
+| **Id**       | string | id | e.g. c779a7f7-953d-4079-8388-591ee2065bad_1 | jobid_stage |
+| **Info** | \*Info      |   info |   | job info (inherited) |
+| **Inputs** |  IOmap      |   inputs |   | list of input files |
+| **Outputs** |  IOmap      |  outputs |   | list of output files |
+| **Predata** |  IOmap      |  predata |   | list of prerequisite data (e.g. reference dbs) |
+| **Cmd**      | \*Command  | cmd |  | cmd definition (cmd name, args, etc) |
+| **Partition** | *PartInfo   | partinfo  |   | how to split files (which files to split/merge, what index type to use) |
+| **MaxWorkSize** | int     | maxworksize | e.g. 50 | limits the max input size per workunit (in MB) |
+| **TotalWork** | int   |  totalwork | e.g. 16   | number of workunits to split |
+| **RemainWork** | int   |  remainwork | e.g. 7   | number of workunits that not done |
+| **State** | string     |   state | **init**: initial state<br />**queued**:ready and waiting in queue<br />**in-progress**:at least one workunit is out<br />**pending**:not parsed yet for parent task not done<br />**completed**: all workunits done<br />**suspend**: paused for failure or manually<br />  |  |
+| **CreatedDate** | time.Time      |   createdate |e.g."2014-02-09T15:43:40.574Z"  | timestamp for task created (“queued”) |
+| **StartedDate** | time.Time      |   starteddate |e.g."2014-02-09T15:43:40.574Z"  | timestamp for task started (“in-progress”) |
+| **CompletedDate ** | time.Time      |  completeddate |e.g."2014-02-09T15:43:40.574Z"  | timestamp for task completed (“completed”) |
+| **ComputeTime ** | time.Time      |   int  |e.g. 3600  |  aggregated  workunit compute walltime  |
 # Client
 
 | Attribute     | Type     | Json string | Values | Notes    |
