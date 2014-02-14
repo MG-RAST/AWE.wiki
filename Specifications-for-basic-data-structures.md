@@ -1,3 +1,8 @@
+1. [[Job|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-1-job-management-apis]]
+2. [[Task|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-1-job-management-apis]]
+3. [[Workunit|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-2-workunit-apis]]
+4. [[Client|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-3-client-management-apis]]
+
 # Job
 
 | Attribute     | Type     | Json string | Values | Notes    |
