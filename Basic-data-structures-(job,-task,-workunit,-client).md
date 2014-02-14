@@ -12,3 +12,29 @@
 | **UpdateTime** | time.Time      |   updatetime |e.g."2014-02-09T15:43:40.574Z"  | timestamp for last state update |
 | **Notes** | string      |   notes |e.g."job suspended for xxx reason"  | notes for last state update |
 
+# Client
+
+| Attribute     | Type     | Json string | Values | Notes    |
+| ------------- | -------- | ----------- | ------ | -------- |
+| **Id**       | string | id | e.g. c779a7f7-953d-4079-8388-591ee2065bad | uuid |
+| **Name**      | string  | name |  | human readable name |
+| **Group** |  string   | group  |   | representing logical “queue’” name, matching job group name |
+| **User** | string   |  user |   | owner|
+| **Domain** | string     |   domain | e.g. “magellan” | representing physical region of computing resources |
+| **InstanceId** | string     |  instance_id | e.g. 000dfa | openstack instance id (optional) |
+| **InstanceType** | string     |  instance_type | idp100 | openstack instance type/flavor (optional) |
+| **RemainTasks** | int      |   remaintasks |0 -- len(Tasks)   | number of tasks not done |
+| **Host** | string      |  string |    | host ip address |
+| **CPUs** | int      | cores   | e.g. 8 | number of cores |
+| **Apps** | []string      | apps | [“fgs”,”bowtie”] | array, supported commands,  “*” for any app|
+| **RegTime** | time.Time      | regtime |  | time stamp the clients first registered |
+| **Serve_time** | Serve_time      | serve_time | e.g. 50h16m | time period since first reigstered |
+| **Idle_time** | int      | idle_time |  3600 | time (in second) since last time idling |
+| **Status** | string      | Status | **active-idle**: up running but idle<br />**active-busy**:processing some workunit(s) <br />**suspend**:not able to get workunits (for failure or manually paused) <br /> | |
+| **Total_checkout** | int      | total_checkout |  e.g. 50 | number of workunits checked out by this client|
+| **Total_completed** | int      | total_checkout |  e.g. 45 | number of work units completed at this client |
+| **Total_failed** | int      | total_failed |  e.g. 5 | number of work units failed at this client |
+| **Current_work** | map[string]bool   current_work   | {\<workunit_id\>} |  id list of workunits being processed by this client  |
+| **Skip_work** | []string | skip_work    |[\<workunit_id\>] |  id list of workunits failed at this client (skip checking out next time)  |
+| **Proxy** | bool     proxy| **True** means this client is a proxy  | |
+| **SubClients** | int  | subclients  | e.g. 5 |  number of  subclients registered (valid only when proxy=true |
