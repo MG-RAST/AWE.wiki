@@ -1,9 +1,9 @@
-1. [[Job|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-1-job-management-apis]]
-2. [[Task|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-1-job-management-apis]]
-3. [[Workunit|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-2-workunit-apis]]
+1. [Job][]
+2. [Task](https://github.com/MG-RAST/AWE/wiki/Specifications-for-basic-data-structures#Task)
+3. [[Workunit|https://github.com/MG-RAST/AWE/wiki/Specifications-for-basic-data-structures#wiki-Workunit]]
 4. [[Client|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-3-client-management-apis]]
 
-# Job
+### 1. Job management APIs
 
 | Attribute     | Type     | Json string | Values | Notes    |
 | ------------- | -------- | ----------- | ------ | -------- |
@@ -17,7 +17,7 @@
 | **UpdateTime** | time.Time      |   updatetime |e.g."2014-02-09T15:43:40.574Z"  | timestamp for last state update |
 | **Notes** | string      |   notes |e.g."job suspended for xxx reason"  | notes for last state update |
 
-# Task
+### Task
 
 | Attribute     | Type     | Json string | Values | Notes    |
 | ------------- | -------- | ----------- | --------- | ----- |
