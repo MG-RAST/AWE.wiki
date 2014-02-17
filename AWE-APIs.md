@@ -25,6 +25,10 @@
 
 <code>curl -X GET http://\<awe_api_url\>/job?suspend</code>
 
+* Show all registered jobs in the queue (active + suspend, excluding jobs in mongodb only)
+
+<code>curl -X GET http://\<awe_api_url\>/job?registered</code>
+
 * Show one job with specific job id
 
 <code>curl -X GET http://\<awe_api_url\>/job/\<job_id\></code>
