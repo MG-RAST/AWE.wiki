@@ -39,7 +39,3 @@
 | **PreDataSize**  | []int64 | size_predata | size in Byte of prerequisite data (e.g. ref db) moved over network |
 | **InFileSizes**  | []int64 | size_infile | size in Byte of total input data moved over network  |
 | **OutFileSizes**  | []int64 | out_infile | size in Byte of total output data moved over network |
-
-
-| **InFileSizes**  | []int64 | size_infile | an array of sizes of each input file (in Byte) |
-| **OutFileSizes**  | []int64 | out_infile | an array of sizes of each out file (in Byte) |
