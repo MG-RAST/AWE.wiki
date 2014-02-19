@@ -30,7 +30,7 @@
 | **Resp**      | int64 | resp | workunit response time (in Second) (done - queued) |
 | **Checkout**      | int64 | checkout | unix time stamp when workunit checked out at client|
 | **Deliver**      | int64 | deliver | unix time stamp when workunit done at client|
-| **ClientResp**      | int64 | resp_client | workunit response time at client (in Second)  (deliver - checkout) |
+| **ClientResp**      | int64 | clientresp | workunit response time at client (in Second)  (deliver - checkout) |
 | **DataIn**      | int64 | time_data_in | time in second for input data move-in at client |
 | **DataOut**      | int64 | time_data_out | time in second for output data move-out at client  |
 | **Runtime**      | int64 | runtime | walltime in second for computation |
