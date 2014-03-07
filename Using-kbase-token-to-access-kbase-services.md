@@ -6,7 +6,7 @@ Following is the usage:
 
 The API for submitting a job with a token is:
 
-curl -H "Datatoken: $TokenString" -X POST -F upload=@job_script http://<awe_api_url>/job
+<code>curl -H "Datatoken: $TokenString" -X POST -F upload=@job_script http://\<awe_api_url\>/job</code>
 
 Following script serves as an example how to submit data to shock and jobs to awe using APIs. 
 
