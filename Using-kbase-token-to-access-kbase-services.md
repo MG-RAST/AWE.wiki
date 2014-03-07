@@ -4,3 +4,12 @@ Following is the usage:
 
 1. Submit job with token:
 
+job submission API is:
+
+curl -H "Datatoken: $TokenString" -X POST -F upload=@job_script http://<awe_api_url>/job
+
+There is an example job submission script using auth in github AWE repo:
+
+2. Set 
+
+
