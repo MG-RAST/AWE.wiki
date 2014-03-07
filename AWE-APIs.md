@@ -7,7 +7,7 @@
 
 * Job submission
 
-<code>curl -X POST -F upload=@job_script http://\<awe_api_url\>/job</code>
+<code>curl ［-H "Datatoken: $TokenString"] -X POST -F upload=@job_script http://\<awe_api_url\>/job</code>
 
 * Show all jobs
 
