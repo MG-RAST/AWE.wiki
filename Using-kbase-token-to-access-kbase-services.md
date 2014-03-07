@@ -16,7 +16,7 @@ https://github.com/MG-RAST/AWE/blob/master/utils/awe_submit.pl
 
 https://github.com/MG-RAST/AWE/blob/master/templates/pipeline_templates/simple_example.template
 
-line 17 tells, the task "0" cmd "preprocess" need to retrieve token in the environmental variable named "KB_AUTH_TOKEN"
+line 17 tells, the task "0" cmd "preprocess" need to retrieve token in the environmental variable named "KB_AUTH_TOKEN". (just leave the value field empty, do not need to write actual token there)
 
 3) Make sure the script that need to use the token can retrieve environmental variable named "KB_AUTH_TOKEN"
 
