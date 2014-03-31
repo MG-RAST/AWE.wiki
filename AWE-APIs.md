@@ -89,6 +89,10 @@
 
 <code>curl -X GET [-F perf=@perf_log] [-F notes=notes_file] http://\<awe_api_url\>/work/\<work_id\>?status=\<new_status\>&client=\<client_id\>&report</code>
 
+* view awe-client error log related to the failed workunit
+
+<code>curl -X GET http://\<awe_api_url\>/work/\<work_id\>?report=worknotes</code>
+
 * view stdout of one workunit (need client side config: [Client] print_app_msg=True)
 
 <code>curl -X GET http://\<awe_api_url\>/work/\<work_id\>?report=stdout</code>
