@@ -14,7 +14,7 @@ the link is from a testing awe-server, if that server is not serving, go to foll
 
 http://www.mcs.anl.gov/~wtang/files/sample_awe_job.json
 
-To submit a job, the #hashtags in side workflow template will need to be replaced by words with	real information. The command line job submitter can do this. One example job submitter is available at: 
+To submit a job, the #hashtags inside the workflow template will need to be replaced by words with	real information. The command line job submitter can do this. One example job submitter is available at: 
 
 https://github.com/MG-RAST/AWE/blob/master/utils/awe_submit.pl
 
