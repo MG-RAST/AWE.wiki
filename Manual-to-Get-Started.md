@@ -1,13 +1,10 @@
-1. Install AWE
+## 1. Install AWE
 
-2. Configure AWE
+## 2. Configure AWE
 
-3. Run AWE
+## 3. Run AWE server and clients
 
-4. Build AWE workflow
+## 4. Build AWE workflow and submit jobs
 
-5. Submit Pipeline Jobs
+## 5. Monitor the queue (web interfaces)
 
-6. Check Queue Status
-
-7. Configure Web Interface
