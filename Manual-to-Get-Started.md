@@ -1,3 +1,8 @@
+1. [[Install AWE|https://github.com/MG-RAST/AWE/wiki/Manual-to-Get-Started#1-install-awe]]
+2. [[Configure AWE|https://github.com/MG-RAST/AWE/wiki/Manual-to-Get-Started#2-configure-awe]]
+3. [[Run AWE|https://github.com/MG-RAST/AWE/wiki/Manual-to-Get-Started#3-run-awe-server-and-clients]]
+
+
 ## 1. Install AWE
 
 (The commands at each step are examples for Ubuntu)
