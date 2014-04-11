@@ -9,25 +9,25 @@
 
 <code>curl ［-H "Datatoken: $TokenString"] -X POST -F upload=@job_script http://\<awe_api_url\>/job</code>
 
-* Show all jobs
+* Show all jobs 
 
 <code>curl -X GET http://\<awe_api_url\>/job</code>
+or
+<code>curl -X GET http://\<awe_api_url\>/job?limit=\<INT\>&offset=\<INT\></code>
 
-* Show recent \<int\> number of jobs (sorted by job submission time), recent can be combined with other GET /job APIs
-
-<code>curl -X GET http://\<awe_api_url\>/job?recent=\<i\></code>
+This API returns a page of job objects and total counts. Use limit & offset to control paginated view (by default limit=25, offset=0), to show all jobs, you can set limit=total_counts and offset = 0. The jobs will be sorted by last updated time (desc).
 
 * Show all active jobs in the queue
 
-<code>curl -X GET http://\<awe_api_url\>/job?active</code>
+<code>curl -X GET http://\<awe_api_url\>/job?active[?limit=25&offset=0]</code>
 
 * Show all suspended jobs in the queue
 
-<code>curl -X GET http://\<awe_api_url\>/job?suspend</code>
+<code>curl -X GET http://\<awe_api_url\>/job?suspend[?limit=25&offset=0]</code>
 
 * Show all registered jobs in the queue (active + suspend, excluding jobs in mongodb only)
 
-<code>curl -X GET http://\<awe_api_url\>/job?registered</code>
+<code>curl -X GET http://\<awe_api_url\>/job?registered[?limit=25&offset=0]</code>
 
 * Show one job with specific job id
 
@@ -35,7 +35,7 @@
 
 * Query jobs by fields
 
-<code>curl -X GET http://\<awe_api_url\>/job?query&state=\<in-progress|completed\>&info.project=xxx&info.user=xxx&...</code>
+<code>curl -X GET http://\<awe_api_url\>/job?query&state=\<in-progress|completed\>&info.project=xxx&info.user=xxx&...[?limit=25&offset=0]</code>
 
 * Suspend an in-progress job
 
