@@ -12,6 +12,8 @@ Following script serves as an example how to submit data to shock and jobs to aw
 
 https://github.com/MG-RAST/AWE/blob/master/utils/awe_submit.pl
 
+an option with -token="your_token_string" will pass the token with the submission.
+
 2) Specify in the job template to tell which task needs to use token for accessing other kbase services.
 
 https://github.com/MG-RAST/AWE/blob/master/templates/pipeline_templates/simple_example.template
