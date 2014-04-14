@@ -13,9 +13,9 @@
 
 <code>curl -X GET http://\<awe_api_url\>/job</code>
 or
-<code>curl -X GET http://\<awe_api_url\>/job?limit=\<INT\>&offset=\<INT\></code>
+<code>curl -X GET http://\<awe_api_url\>/job?limit=\<INT\>&offset=\<INT\>&order=\<job_field\>&direction=\<asc|desc\></code>
 
-This API returns a page of job objects and total counts. Use limit & offset to control paginated view (by default limit=25, offset=0), to show all jobs, you can set limit=total_counts and offset = 0. The jobs will be sorted by last updated time (desc).
+This API returns a page of job objects and total counts. Use limit & offset to control paginated view (by default limit=25, offset=0), to show all jobs, you can set limit=total_counts and offset = 0. By default the jobs will be sorted by last updated time (desc). You can change the sorting criteria by setting  order=\<job_field\>&direction=\<asc|desc\>.
 
 * Show all active jobs in the queue
 
