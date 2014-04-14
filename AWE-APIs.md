@@ -19,15 +19,15 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 
 * Show all active jobs in the queue
 
-<code>curl -X GET http://\<awe_api_url\>/job?active[?limit=25&offset=0&order=updatetime&direction=desc]</code>
+<code>curl -X GET http://\<awe_api_url\>/job?active[&limit=25&offset=0&order=updatetime&direction=desc]</code>
 
 * Show all suspended jobs in the queue
 
-<code>curl -X GET http://\<awe_api_url\>/job?suspend[?limit=25&offset=0&order=updatetime&direction=desc]</code>
+<code>curl -X GET http://\<awe_api_url\>/job?suspend[&limit=25&offset=0&order=updatetime&direction=desc]</code>
 
 * Show all registered jobs in the queue (active + suspend, excluding jobs in mongodb only)
 
-<code>curl -X GET http://\<awe_api_url\>/job?registered[?limit=25&offset=0&order=updatetime&direction=desc]</code>
+<code>curl -X GET http://\<awe_api_url\>/job?registered[&limit=25&offset=0&order=updatetime&direction=desc]</code>
 
 * Show one job with specific job id
 
