@@ -111,11 +111,11 @@
 | **Node**       | string | node | shock node id  |  |
 | **Url**       | string | url | downloading url  |  |
 | **Size**       | string | size | file size  |  |
-| *Origin**       | string | origin | parent task which produces this file as output  |  |
-| *Nonzero**       | bool | nonzero | if set true, this file must be nonzero; if zero, report failure |  | 
+| **Origin**       | string | origin | parent task which produces this file as output  |  |
+| **Nonzero**       | bool | nonzero | if set true, this file must be nonzero; if zero, report failure |  | 
 | **ShockFilename**     | string | shockfilename | if this name is non-empty, use this name other than that in "name" field when uploading file to shock  |  |
-| *ShockIndex**       | string | shockindex | if non-empty, create index using this index type after uploading data to shock |  |
-| *AttrFile**       | string | attrfile | specify the attribute file path to be uploaded to shock as metadata |  | 
+| **ShockIndex**       | string | shockindex | if non-empty, create index using this index type after uploading data to shock |  |
+| **AttrFile**       | string | attrfile | specify the attribute file path to be uploaded to shock as metadata |  | 
 
 # Command
 
