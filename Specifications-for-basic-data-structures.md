@@ -2,6 +2,9 @@
 2. [Task](#task)
 3. [Workunit](#workunit)
 4. [Client](#client)
+5. [Info](#info)
+6. [IO](#io)
+7. [Command](#command) 
 
 # Job
 
@@ -81,3 +84,46 @@
 | **Skip_work** | []string | skip_work    |[\<workunit_id\>] |  id list of workunits failed at this client (skip checking out next time)  |
 | **Proxy** | bool     proxy| **True** means this client is a proxy  | |
 | **SubClients** | int  | subclients  | e.g. 5 |  number of  subclients registered (valid only when proxy=true |
+
+# Info
+
+| Attribute     | Type     | Json string | Values | Notes    |
+| ------------- | -------- | ----------- | ------ | -------- |
+| **Name**       | string | name | job name  |  |
+| **Project**       | string | project | job name  |  |
+| **User**       | string | user | user name  |  |
+| **Pipeline**       | string | pipeline | pipeline/workflow name  |  |
+| **ClientGroups**       | string | clientgroups | a list of client group that can run this job  | group_name_a,group_name_b |
+| **SubmitTime** |  time.Time   | submittime  | job submit time |  |
+| **StartedTime** | time.Time  |  startedtime | job started time (first workunit started)| |
+| **CompletedTime** | time.time  |  completedtime | job completed time |  |
+| **Priority** | int     |  priority | priority level | default 1, can be changed to any integer
+| **Auth** | bool     |  auth | if true, means the job needs data token to access private shock data | |
+| **NoRetry** |  bool    |  noretry | if set to true, the workunit will fail without retry (other wise will retry 3 times before being suspended) | |
+| **UserAttr** | map[string]string      | userattr |  user specified job attributes  | |
+
+# IO
+
+| Attribute     | Type     | Json string | Values | Notes    |
+| ------------- | -------- | ----------- | ------ | -------- |
+| **Name**       | string | name | the name of the io object (file name) |  |
+| **Host**       | string | host | shock host  |  |
+| **Node**       | string | node | shock node id  |  |
+| **Url**       | string | url | downloading url  |  |
+| **Size**       | string | size | file size  |  |
+| *Origin**       | string | origin | parent task which produces this file as output  |  |
+| *Nonzero**       | bool | nonzero | if set true, this file must be nonzero; if zero, report failure |  | 
+| **ShockFilename**     | string | shockfilename | if this name is non-empty, use this name other than that in "name" field when uploading file to shock  |  |
+| *ShockIndex**       | string | shockindex | if non-empty, create index using this index type after uploading data to shock |  |
+| *AttrFile**       | string | attrfile | specify the attribute file path to be uploaded to shock as metadata |  | 
+
+# Command
+
+| Attribute     | Type     | Json string | Values | Notes    |
+| ------------- | -------- | ----------- | ------ | -------- |
+| **Name**       | string | name | the name of the command (executable) |  |
+| **Args**       | string | args | arge list in a string |  |
+| **Docerimage** | string | dockerimage | docker image url  |  (optional) |
+| **Environs**   | Envs | environ | environmental variables |  (optional) |
+| **HasPrivateEnv**   | bool | has_private_env | if set, Environs has non-empty "Private" field |  |
+| **Description** | string | description | description of this command  |  |
