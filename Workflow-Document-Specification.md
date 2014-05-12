@@ -41,7 +41,7 @@ The workflow document looks like this. Tasks will be covered further down, so fo
 
 The job document looks like this. The bold fields are those that are new, that is to say those that were not in the workflow document. We will see later that the fields in the tasks list also differ between the workflow and the job documents.
 
-        {
+	{
 	"data": {
     	"id": "9095be9e-12ad-48dd-ac46-c19dbad8a242",
     	"info": {
@@ -61,7 +61,7 @@ The job document looks like this. The bold fields are those that are new, that i
 	},
 	"error": null,
 	"status": 200
-}
+	}
 
 The clientgroups field is a string. Because it is plural, we assume multiple client groups can be listed. Therefore, we assume a comma separated list represented as a string.
 
@@ -73,6 +73,7 @@ The task object has the following fields defined in a workflow document.
 
 Lets look at the cmd field first. Here are the command objects in a sequential workflow where each command takes the output of the previous command as input. Each of these cmd objects is contained in a different task object.
 
+	
     "cmd": {
             "args": "-input=@schloss.all.fasta -output=13.awe_rna_blat-job.prep.fna",
             "description": "preprocess",
@@ -84,8 +85,9 @@ Lets look at the cmd field first. Here are the command objects in a sequential w
           "args": "-input=@13.awe_rna_blat-job.prep.fna -output=13.awe_rna_blat-job.search.rna.fna -rna_nr=md5nr.clust",
           "description": "rna detection"
     },
-
+       
 The first thing that one notices is that the named output file of the first cmd is the named input file to the second cmd. Although, the named input file to the second command is preceded with an @ symbol. Lets look a bit further at the task specifications.
+
 
         cmd": {
             "name": "awe_rna_search.pl",
@@ -97,7 +99,7 @@ The first thing that one notices is that the named output file of the first cmd 
              "host": "http://localhost:7044",
              "origin": "0"
        }
-       
+
 You will notice that the file names match between the two objects. You could also infer that the @ symbol indicates that this filename can be looked up in the inputs object, and also that it can be found in shock.
 
 The origin field of the inputs object indicates the taskid if the command that that produces the input.
