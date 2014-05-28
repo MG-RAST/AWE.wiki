@@ -101,6 +101,10 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 
 <code>curl -X GET http://\<awe_api_url\>/work/\<work_id\>?report=stderr</code>
 
+* view awe-client error log related to one workunit (need client side config: [Client] print_app_msg=True)
+
+<code>curl -X GET http://\<awe_api_url\>/work/\<work_id\>?report=worknotes</code>
+
 ### 3. Client management APIs:
 
 * Register a new client
