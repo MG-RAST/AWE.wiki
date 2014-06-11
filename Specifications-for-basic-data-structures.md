@@ -26,11 +26,11 @@
 | ------------- | -------- | ----------- | --------- | ----- |
 | **Id**       | string | id | e.g. c779a7f7-953d-4079-8388-591ee2065bad_1 | jobid_stage |
 | **Info** | \*Info      |   info |   | job info (inherited) |
-| **Inputs** |  IOmap      |   inputs |   | list of input files |
-| **Outputs** |  IOmap      |  outputs |   | list of output files |
-| **Predata** |  IOmap      |  predata |   | list of prerequisite data (e.g. reference dbs) |
+| **Inputs** |  IOmap (map[string]*IO)     |   inputs |   | list of input files |
+| **Outputs** |  IOmap (map[string]*IO)      |  outputs |   | list of output files |
+| **Predata** |  IOmap (map[string]*IO)     |  predata |   | list of prerequisite data (e.g. reference dbs) |
 | **Cmd**      | \*Command  | cmd |  | cmd definition (cmd name, args, etc) |
-| **Partition** | *PartInfo   | partinfo  |   | how to split files (which files to split/merge, what index to use) |
+| **DependOn** | []string   | dependsOn  |   | the list of parent tasks (predecessor in the DAG) |
 | **MaxWorkSize** | int     | maxworksize | e.g. 50 | max input per workunit (in MB) |
 | **TotalWork** | int   |  totalwork | e.g. 16   | number of workunits to split |
 | **RemainWork** | int   |  remainwork | e.g. 7   | number of workunits that not done |
@@ -51,7 +51,6 @@
 | **Predata** |  IOmap      |  predata |   | inherited from task |
 | **Cmd**      | \*Command  | cmd |  | inherited from task  |
 | **Rank** | int   | rank  | 0 or 5  | 0 means it is the only workunit, an integer >0 means it is one of multiple splits |
-| **Partition** | *PartInfo   | partinfo  |   | inherited from task |
 | **State** | string     |   state |  **queued**:waiting in queue<br />**checkout**:being checked out by some client<br />**completed**:successfully done<br />**suspend**: failed thus suspended |  |
 | **Failed** | int      |  e.g. 2  | number of times failed (can result in “suspend” if larger than threshold (e.g. 5) |
 | **CheckoutTime** | time.Time      |   checkout_time |e.g."2014-02-09T15:43:40.574Z"  | timestamp being checked out |
@@ -101,6 +100,14 @@
 | **Auth** | bool     |  auth | if true, means the job needs data token to access private shock data | |
 | **NoRetry** |  bool    |  noretry | if set to true, the workunit will fail without retry (other wise will retry 3 times before being suspended) | |
 | **UserAttr** | map[string]string      | userattr |  user specified job attributes  | |
+
+type PartInfo struct {
+	Input         string `bson:"input" json:"input"`
+	Index         string `bson:"index" json:"index"`
+	TotalIndex    int    `bson:"totalindex" json:"totalindex"`
+	MaxPartSizeMB int    `bson:"maxpartsize_mb" json:"maxpartsize_mb"`
+	Options       string `bson:"options" json:"-"`
+}
 
 # IO
 
