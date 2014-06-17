@@ -19,7 +19,7 @@
 | **RemainTasks** | int      |   remaintasks |0 -- len(Tasks)   | number of tasks not done |
 | **UpdateTime** | time.Time      |   updatetime |e.g."2014-02-09T15:43:40.574Z"  | timestamp for last state update |
 | **Notes** | string      |   notes |e.g."job suspended for xxx reason"  | notes for last state update |
-| **LastFailed** | string      |   last failed | 99abf2eb-380f-47ec-8d43-11be265b4594_2_0  | the id of the task or workunit which causes the job suspension (more detailed reason can be found in Notes) |
+| **LastFailed** | string      |   lastfailed | 99abf2eb-380f-47ec-8d43-11be265b4594_2_0  | the id of the task or workunit which causes the job suspension (more detailed reason can be found in Notes) |
 
 # Task
 
