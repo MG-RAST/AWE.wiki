@@ -22,9 +22,9 @@ cd ~
 mkdir -p ~/gopath
 hg clone -u release https://code.google.com/p/go
 cd ~/go/src ./all.bash
-export GOPATH=/home/\<user\>/gopath
-export PATH=$PATH:/home/\<user\>/go/bin:/home/<user>/gopath/bin
-export PATH=$PATH:/home/\<user\>/gopath/src/github.com/MG-RAST/AWE/utils
+export GOPATH=/home/<user>/gopath
+export PATH=$PATH:/home/<user>/go/bin:/home/<user>/gopath/bin
+export PATH=$PATH:/home/<user>/gopath/src/github.com/MG-RAST/AWE/utils
 ```
 
 Note:
