@@ -13,6 +13,8 @@
 
 <code>sudo apt-get -y install mongodb-server bzr make gcc mercurial git</code>
 
+Note that mongodb-server is only needed for the AWE server.
+
 ### 1.2 Install	Go programming language:
 
 <code>   cd ~</code>
