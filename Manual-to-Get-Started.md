@@ -17,19 +17,15 @@ Note that mongodb-server is only needed for the AWE server.
 
 ### 1.2 Install	Go programming language:
 
-<code>   cd ~</code>
-
-<code>   mkdir -p ~/gopath </code>
-
-<code>   hg clone -u release https://code.google.com/p/go </code>
-
-<code>   cd ~/go/src ./all.bash </code>
-
-<code>   export GOPATH=/home/\<user\>/gopath </code>
-
-<code>   export PATH=$PATH:/home/\<user\>/go/bin:/home/<user>/gopath/bin </code>
-
-<code>   export PATH=$PATH:/home/\<user\>/gopath/src/github.com/MG-RAST/AWE/utils </code>
+```bash
+cd ~
+mkdir -p ~/gopath
+hg clone -u release https://code.google.com/p/go
+cd ~/go/src ./all.bash
+export GOPATH=/home/\<user\>/gopath
+export PATH=$PATH:/home/\<user\>/go/bin:/home/<user>/gopath/bin
+export PATH=$PATH:/home/\<user\>/gopath/src/github.com/MG-RAST/AWE/utils
+```
 
 Note:
 * replace \<use\r> with proper user name 
