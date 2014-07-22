@@ -5,7 +5,7 @@
 5. [[Monitor the queue|https://github.com/MG-RAST/AWE/wiki/Manual-to-Get-Started#5-monitor-the-queue]]
 
 
-## 1. Install AWE
+## 1. Install AWE (server and client)
 
 (The commands at each step are examples for Ubuntu)
 
@@ -35,7 +35,7 @@ Note:
 
 <code>go get github.com/MG-RAST/AWE/...</code>
 	
-* both awe-server and awe-client are installed at this point
+* both awe-server and awe-client binaries are compiled at this point
 
 ### 1.4 Get Shock source code and install
 
