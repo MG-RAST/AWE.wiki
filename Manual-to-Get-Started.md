@@ -28,7 +28,7 @@ export PATH=$PATH:/home/<user>/gopath/src/github.com/MG-RAST/AWE/utils
 ```
 
 Note:
-* replace \<use\r> with proper user name 
+* replace \<user\> with proper user name 
 * Optional: edit .bashrc to export above environmental variable automatically for future use 
 
 ### 1.3 Get AWE source code and install
