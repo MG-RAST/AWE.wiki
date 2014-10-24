@@ -1,6 +1,6 @@
 This manual shows one workflow example on how to run Shock, AWE server and AWE clients on one ubuntu machine (need to open multiple terminals to simulate different machines). It is tested on ubuntu instances in Magellan cloud. To extend the example to multiple machines, just edit the cfg file to specify correct IP addresses. 
 
-1. Install AWE, SHOCK, sample applications.
+**1. Install AWE, SHOCK, sample applications.**
 
 ```shell
 wget http://www.mcs.anl.gov/~wtang/files/shockawe_install.sh
@@ -9,12 +9,12 @@ source shockawe_install.sh
 
 (this installation script can automatically install everything needed on ubuntu linux machine. For other OS, one can follow the comments inside to install the needed software in other ways)
 
-2. run shock
+**2. run shock**
 
 ```shell
 shock-server -conf ~/etc/shock.cfg
 ```
-3. run awe-server
+**3. run awe-server**
 
 ```shell
 awe-server -conf ~/etc/awes.cfg -dev
@@ -22,7 +22,7 @@ awe-server -conf ~/etc/awes.cfg -dev
 
 (with -dev, show queue status printed on screen)
 
-3. run awe-client
+**3. run awe-client**
 
 ```shell
 awe-client -conf ~/etc/awes.cfg
@@ -30,7 +30,7 @@ awe-client -conf ~/etc/awes.cfg
 
 (multiple clients can be started at the same time. also, awe-clients can be started after job is submitted at step 4.)
 
-4. submit job
+**4. submit job**
 
 4.1 get sample input
 
@@ -91,7 +91,7 @@ view logs:
 /mnt/local/awe/logs or /mnt/local/shock/logs (as configured in shock.cfg and awes.cfg)
 
 
-5. Modify code and rebuild
+**5. Modify code and rebuild**
 
 the source code directory is at:
 ```shell
