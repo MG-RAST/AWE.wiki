@@ -1,6 +1,12 @@
 # AWE Documentation
 
-[[Get Started | https://github.com/MG-RAST/AWE/wiki/Manual-to-Get-Started]]
+[1 Install, Configure and Run AWE](https://github.com/MG-RAST/AWE/wiki/1-Install,-Configure-and-Run-AWE)
+
+[2 Build and Submit AWE Workflows](https://github.com/MG-RAST/AWE/wiki/2-Build-and-Submit-AWE-Workflows)
+
+[AWE complete example](https://github.com/MG-RAST/AWE/wiki/AWE-complete-example)
+
+[Workflow Document Specification](https://github.com/MG-RAST/AWE/wiki/Workflow-Document-Specification)
 
 [[AWE REST API Doc | https://github.com/MG-RAST/AWE/wiki/AWE-APIs]]
 
