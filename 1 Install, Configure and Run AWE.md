@@ -1,14 +1,28 @@
 # 1. Install AWE (server and client)
 
-(The commands at each step are examples for Ubuntu)
+You can either use docker to install AWE or do a manual installation as described below. The dockerfiles for AWE server and AWE client can found here:
 
-### 1.1 Install prerequisite software
+[https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-client](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-client)
 
-<code>sudo apt-get -y install mongodb-server bzr make gcc mercurial git</code>
+[https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-server](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-server)
+
+Example:
+```shell
+docker build -t skyport/awe-client:latest https://raw.githubusercontent.com/MG-RAST/Skyport/master/dockerfiles/awe-client/Dockerfile
+docker build -t skyport/awe-server:latest https://raw.githubusercontent.com/MG-RAST/Skyport/master/dockerfiles/awe-server/Dockerfile
+```
+More documentation on how to work with these Docker images will come soon.
+
+## 1.1 Install prerequisite software
+The installation steps in the following are examples for Ubuntu.
+
+```shell
+sudo apt-get -y install mongodb-server bzr make gcc mercurial git
+```
 
 Note that mongodb-server is only needed for the AWE server.
 
-### 1.2 Install	Go programming language:
+## 1.2 Install	Go programming language:
 
 ```bash
 cd ~
@@ -24,20 +38,20 @@ Note:
 * replace \<user\> with proper user name 
 * Optional: edit .bashrc to export above environmental variable automatically for future use 
 
-### 1.3 Get AWE source code and install
+## 1.3 Get AWE source code and install
 
 <code>go get github.com/MG-RAST/AWE/...</code>
 	
 * both awe-server and awe-client binaries are compiled at this point
 
-### 1.4 Get Shock source code and install
+## 1.4 Get Shock source code and install
 
 <code>go get github.com/MG-RAST/Shock/...</code>
 	
 * Shock can be installed on different machine, following step 1.1, 1.2, and 1.4
 * For detailed Shock configuration, please refer https://github.com/MG-RAST/Shock
 
-## 2. Configure AWE
+# 2. Configure AWE
 
 awe-server config file template:
 
@@ -51,9 +65,9 @@ Config file specification is available at:
 
 https://github.com/MG-RAST/AWE/wiki/AWE-config-file-manual
 
-## 3. Run AWE server and clients
+# 3. Run AWE server and clients
 
-### 3.1	Run awe-server
+## 3.1	Run awe-server
 	
 1. Make sure local accessible MongoDB is	running	
 2. Make sure at	least one Shock	instance is running and	accessible via http	
@@ -66,20 +80,20 @@ Options:
 -debug:	set the	debug log level	from 0	to 3, by default debug log is not printed
 -dev: print simple queue statistics to stdout every 10 seconds
 	
-### 3.2	Run awe-client
+## 3.2	Run awe-client
 
 <code> awe-client –conf \<path/to/cfg\> [-profile \<path/to/profile\>] [-debug 0-3]</code>
 	
-### 3.3	Check logs	
+## 3.3	Check logs	
 	
 * Log location: \<path/to/awe/logs\> configured in config file.
 	
 * Log types: access.log, error.log, debug.log, event.log, perf.log
 
 
-## 2. Monitor the queue
+# 4. Monitor the queue
 
-## 2.1 Configure the web interfaces and monitor jobs with web monitor
+# 4.1 Configure the web interfaces and monitor jobs with web monitor
 
 1) Configure the web site path in awe.cfg for awe-server
 
