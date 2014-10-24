@@ -1,4 +1,4 @@
-## 1. Install AWE (server and client)
+# 1. Install AWE (server and client)
 
 (The commands at each step are examples for Ubuntu)
 
@@ -50,3 +50,29 @@ https://raw.githubusercontent.com/MG-RAST/AWE/master/templates/awec.cfg.template
 Config file specification is available at:
 
 https://github.com/MG-RAST/AWE/wiki/AWE-config-file-manual
+
+## 3. Run AWE server and clients
+
+### 3.1	Run awe-server
+	
+1. Make sure local accessible MongoDB is	running	
+2. Make sure at	least one Shock	instance is running and	accessible via http	
+3. Start awe-server by command:	
+
+<code>awe-server –conf \<path/to/cfg\> [-recover] [-dev] [-debug 0-3]</code>
+	
+Options:	
+-recover: if this flag is set,	awe-server will	automatically recover the queue before last time it was shut down.
+-debug:	set the	debug log level	from 0	to 3, by default debug log is not printed
+-dev: print simple queue statistics to stdout every 10 seconds
+	
+### 3.2	Run awe-client
+
+<code> awe-client –conf \<path/to/cfg\> [-profile \<path/to/profile\>] [-debug 0-3]</code>
+	
+### 3.3	Check logs	
+	
+* Log location: \<path/to/awe/logs\> configured in config file.
+	
+* Log types: access.log, error.log, debug.log, event.log, perf.log
+
