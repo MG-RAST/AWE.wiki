@@ -1,4 +1,4 @@
-Welcome to the AWE wiki!
+# AWE Documentation
 
 [[Get Started | https://github.com/MG-RAST/AWE/wiki/Manual-to-Get-Started]]
 
