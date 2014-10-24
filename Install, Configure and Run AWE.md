@@ -76,3 +76,32 @@ Options:
 	
 * Log types: access.log, error.log, debug.log, event.log, perf.log
 
+
+## 2. Monitor the queue
+
+## 2.1 Configure the web interfaces and monitor jobs with web monitor
+
+1) Configure the web site path in awe.cfg for awe-server
+
+e.g.
+ 
+    [Directories]
+    Site=/Users/wtang/gopath/src/github.com/MG-RAST/AWE/site   #where the js are
+    [Ports]
+    site-port=8080    #what port you want to use as the web interface
+
+2) Create a config file (config.js) under server machine $GOPATH/src/MG-RAST/AWE/site/js
+
+you can rename config.js.tt to config.js, and edit the content of config.js:
+
+e.g.
+
+    var RetinaConfig = {
+        "awe_ip": "http://140.221.84.148:8000",
+        "workflow_ip": "http://140.221.84.148:8000/awf"
+    }
+
+* 140.221.84.148:8000 is the external server API URL. 
+* After above configuration, your web interface can be accessed by: http://140.221.84.148:8080/
+* You can use localhost as the ip address, but then you can only access the web interface from the local machine by http://localhost:8080
+
