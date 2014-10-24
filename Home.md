@@ -2,7 +2,7 @@
 
 [1 Install, Configure and Run AWE](https://github.com/MG-RAST/AWE/wiki/1-Install,-Configure-and-Run-AWE)
 
-[2 Build and Submit AWE Workflows](https://github.com/MG-RAST/AWE/wiki/2-Build-and-Submit-AWE-Workflows)
+[2 AWE Workflows Templates](https://github.com/MG-RAST/AWE/wiki/2-AWE-Workflow-Templates)
 
 [AWE complete example](https://github.com/MG-RAST/AWE/wiki/AWE-complete-example)
 
