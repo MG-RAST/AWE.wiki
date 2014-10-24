@@ -1,6 +1,8 @@
-# 1. Install AWE (server and client)
+# 1. Installation
+You can either use docker to install AWE or do a manual installation.
 
-You can either use docker to install AWE or do a manual installation as described below. The dockerfiles for AWE server and AWE client can found here:
+## 1.0 Dockerfiles
+ The dockerfiles for AWE server and AWE client can found here:
 
 [https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-client](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-client)
 
@@ -14,7 +16,7 @@ docker build -t skyport/awe-server:latest https://raw.githubusercontent.com/MG-R
 More documentation on how to work with these Docker images will come soon.
 
 ## 1.1 Install prerequisite software
-The installation steps in the following are examples for Ubuntu.
+If you want to do a manual installation you can follow these instruction. The installation steps in the following are examples for Ubuntu.
 
 ```shell
 sudo apt-get -y install mongodb-server bzr make gcc mercurial git
@@ -91,9 +93,10 @@ Options:
 * Log types: access.log, error.log, debug.log, event.log, perf.log
 
 
-# 4. Monitor the queue
+# 4. AWE Web Monitor
 
 # 4.1 Configure the web interfaces and monitor jobs with web monitor
+**WARNING**: Soon deprecated. The default configuration will be automatically set up and does only require the port to be defined on which the AWE Monitor listens.
 
 1) Configure the web site path in awe.cfg for awe-server
 
