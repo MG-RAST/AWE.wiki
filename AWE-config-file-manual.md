@@ -51,7 +51,6 @@ client_auth_required=<bool>  (default: false)
 [Admin]
 users=<string>               (default: "")
 email=<string>               (default: "")
-secretkey=<string>           (default: "")
 
 [Directories]
 site=<string>               the path to the website (default: "/gopath//src/github.com/MG-RAST/AWE/site")
@@ -68,9 +67,6 @@ database=<string>            (default: "AWEDB")
 user=<string>                (default: "")
 password=<string>            (default: "")
 
-[App]
-app_registry_url=<string>    (default: "")
-
 [Server]
 title=<string>               (default: "AWE Server")
 perf_log_workunit=<bool>    collecting performance log per workunit (default: true)
@@ -80,14 +76,19 @@ go_max_procs=<int>           (default: 0)
 reload=<string>             path or url to awe job data. WARNING this will drop all current jobs (default: "")
 recover=<bool>              path to awe job data (default: false)
 
+[Docker]
+use_docker=<string>         "yes", "no" or "only" (default: "yes")
+     yes: allow docker tasks, no: do not allow docker tasks, only: allow only docker tasks ; if docker is not installed on the clients, choose "no"
+use_app_defs=<string>       "yes", "no" or "only" (default: "no")
+     yes: allow app defs, no: do not allow app defs, only: allow only app defs
+app_registry_url=<string>   URL for app defintions (default: "https://raw.githubusercontent.com/MG-RAST/Skyport/master/apps.json")
+
 [Proxy]
 p-site-port=<int>            (default: 8082)
 p-api-port=<int>             (default: 8002)
 
-[Args]
-debuglevel=<int>            debug level: 0-3 (default: 0)
-
 [Other]
+debuglevel=<int>            debug level: 0-3 (default: 0)
 dev=<bool>                  dev or demo mode, print some msgs on screen (default: false)
 conf=<string>               path to config file (default: "")
 version=<bool>              show version (default: false)
@@ -106,33 +107,35 @@ logs=<string>               a path for storing logs (default: "/mnt/data/awe/log
 pidfile=<string>             (default: "")
 
 [Client]
-docker_binary=<string>      docker binary to use, default is the docker API (API recommended) (default: "")
-workpath=<string>           the root dir for workunit working dirs (default: "/mnt/data/awe/work")
-app_path=<string>           the file path of supported app (default: "")
 serverurl=<string>          URL of AWE server, including API port (default: "http://localhost:8001")
-openstack_metadata_url=<string>  (default: "http://169.254.169.254/2009-04-04/meta-data")
+group=<string>              name of client group (default: "default")
+name=<string>               default determines client name by openstack meta data (default: "default")
+domain=<string>              (default: "default")
+clientgroup_token=<string>   (default: "")
 supported_apps=<string>     list of suported apps, comma separated (default: "")
-name=<string>                (default: "default")
+app_path=<string>           the file path of supported app (default: "")
+workpath=<string>           the root dir for workunit working dirs (default: "/mnt/data/awe/work")
+openstack_metadata_url=<string>  (default: "http://169.254.169.254/2009-04-04/meta-data")
 pre_work_script=<string>     (default: "")
 pre_work_script_args=<string>  (default: "")
-group=<string>              name of client group (default: "default")
-domain=<string>              (default: "default")
 print_app_msg=<bool>        collect stdout/stderr for apps (default: true)
 worker_overlap=<bool>       overlap client side computation and data movement (default: false)
-auto_clean_dir=<bool>       delete workunit directory to save space after completion (default: true)
+auto_clean_dir=<bool>       delete workunit directory to save space after completion, turn of for debugging (default: true)
 cache_enabled=<bool>         (default: false)
-clientgroup_token=<string>   (default: "")
-cgroup_memory_docker_dir=<string> path to cgroup directory for docker (default: "/sys/fs/cgroup/memory/docker/")
+
+[Docker]
+use_docker=<string>         "yes", "no" or "only" (default: "yes")
+     yes: allow docker tasks, no: do not allow docker tasks, only: allow only docker tasks ; if docker is not installed on the clients, choose "no"
+docker_binary=<string>      docker binary to use, default is the docker API (API recommended) (default: "API")
 mem_check_interval_seconds=<int> memory check interval in seconds (kernel needs to support that) (default: -1)
+cgroup_memory_docker_dir=<string> path to cgroup directory for docker (default: "/sys/fs/cgroup/memory/docker/")
 
 [Proxy]
 p-site-port=<int>            (default: 8082)
 p-api-port=<int>             (default: 8002)
 
-[Args]
-debuglevel=<int>            debug level: 0-3 (default: 0)
-
 [Other]
+debuglevel=<int>            debug level: 0-3 (default: 0)
 dev=<bool>                  dev or demo mode, print some msgs on screen (default: false)
 conf=<string>               path to config file (default: "")
 version=<bool>              show version (default: false)
