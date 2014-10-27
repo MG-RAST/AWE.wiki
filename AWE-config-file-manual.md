@@ -1,27 +1,110 @@
-This doc explains the meaning and default values of the fields in awe config files (server and client).
+AWE server and client (i.e. worker) can be configured via configuration files and the command line. The --help of each binary list all configuration possibilities and their defaults. Example configuration files can be found here:
 
 Sample server cfg template:
 
+```shell
 https://github.com/MG-RAST/AWE/blob/master/templates/awes.cfg.template
+```
 
 Sample client cfg template:
 
+```shell
 https://github.com/MG-RAST/AWE/blob/master/templates/awec.cfg.template
+```
 
+### AWE server configuration
 
-| Section       | Field    | Meaning | Default (or e.g.) |
-| ------------- | -------- | ----------- | ------  |
-| [Directories] | site    | the path to the website | e.g. $GOPATH/src/github.com/MG-RAST/AWE/site |
-| [Directories] | data | a file path for store some system related data (job script, cached data, etc) | e.g. /mnt/data/awe/data |
-| [Directories] | logs | a path for storing logs |e.g. /mnt/data/awe/logs |
-| [server] | perf_log_workunit | collecting performance log per workunit | true |
-| [server] | max_work_failure | workunit failure threshold to suspend a job | 3 |
-| [server] | max_client_failure | consecutive client failure threshold to suspend a client | 5 |
-| [client] | workpath   | the root dir for workunit working dirs| e.g. /mnt/data/awe/work (need a certain mount of disk space to hold input/output data |
-| [client] | supported_apps | supported application list | “” |
-| [client] | app_path | the file path of supported app | can be overwritten by “supported_apps” |
-| [client] | clientgroup | group name | “” |
-| [client] | serverurl | awe-server api url | “” (mandatory) |
-| [client] | print_app_msg | collect stdout/stderr for apps | true |
-| [client] | auto_clean_dir | delete workunit directory to save space after completion | true |
-| [client] | worker_overlap | overlap client side computation and data movement | false |
+```shell
+[Ports]
+site-port=<int>        Internal port to run AWE Monitor on (default: 8081)
+api-port=<int>         Internal port for API (default: 8001)
+
+[External]
+site-url=<string>      External URL of AWE monitor, including port (default: "")
+api-url=<string>       External API URL of AWE server, including port (default: "")
+
+[SSL]
+enable=<bool>           (default: false)
+key=<string>            (default: "")
+cert=<string>           (default: "")
+
+[Anonymous]
+write=<bool>            (default: true)
+read=<bool>             (default: true)
+delete=<bool>           (default: true)
+cg_write=<bool>         (default: false)
+cg_read=<bool>          (default: false)
+cg_delete=<bool>        (default: false)
+
+[Auth]
+basic=<bool>            (default: true)
+globus_token_url=<string>  (default: "")
+globus_profile_url=<string>  (default: "")
+mgrast_oauth_url=<string>  (default: "")
+client_auth_required=<bool>  (default: false)
+
+[Admin]
+users=<string>          (default: "")
+email=<string>          (default: "")
+secretkey=<string>      (default: "")
+
+[Directories]
+site=<string>          the path to the website (default: "/gopath//src/github.com/MG-RAST/AWE/site")
+awf=<string>            (default: "")
+data=<string>          a file path for store some system related data (job script, cached data, etc) (default: "/mnt/data/awe/data")
+logs=<string>          a path for storing logs (default: "/mnt/data/awe/logs")
+
+[Paths]
+pidfile=<string>        (default: "")
+
+[Mongodb]
+hosts=<string>          (default: "")
+database=<string>       (default: "AWEDB")
+user=<string>           (default: "")
+password=<string>       (default: "")
+[App]
+app_registry_url=<string>  (default: "")
+
+[Server]
+title=<string>          (default: "AWE Server")
+perf_log_workunit=<bool>  collecting performance log per workunit (default: true)
+max_work_failure=<int>    number of times that one workunit fails before the workunit considered suspend (default: 3)
+max_client_failure=<int>  number of times that one client consecutively fails running workunits before the client considered suspend (default: 5)
+go_max_procs=<int>      (default: 0)
+reload=<string>        path or url to awe job data. WARNING this will drop all current jobs (default: "")
+recover=<bool>         path to awe job data (default: false)
+
+[Proxy]
+p-site-port=<int>       (default: 8082)
+p-api-port=<int>        (default: 8002)
+
+[Args]
+debuglevel=<int>       debug level: 0-3 (default: 0)
+
+[Other]
+dev=<bool>             dev or demo mode, print some msgs on screen (default: false)
+conf=<string>          path to config file (default: "")
+version=<bool>         show version (default: false)
+```
+### AWE client specific configuration:
+```shell
+[Client]
+docker_binary=<string> docker binary to use, default is the docker API (API recommended) (default: "")
+workpath=<string>      the root dir for workunit working dirs (default: "/mnt/data/awe/work")
+app_path=<string>      the file path of supported app (default: "")
+serverurl=<string>     URL of AWE server, including API port (default: "http://localhost:8001")
+openstack_metadata_url=<string>  (default: "http://169.254.169.254/2009-04-04/meta-data")
+supported_apps=<string> list of suported apps, comma separated (default: "")
+name=<string>           (default: "default")
+pre_work_script=<string>  (default: "")
+pre_work_script_args=<string>  (default: "")
+group=<string>         name of client group (default: "default")
+domain=<string>         (default: "default")
+print_app_msg=<bool>   collect stdout/stderr for apps (default: true)
+worker_overlap=<bool>  overlap client side computation and data movement (default: false)
+auto_clean_dir=<bool>  delete workunit directory to save space after completion (default: true)
+cache_enabled=<bool>    (default: false)
+clientgroup_token=<string>  (default: "")
+cgroup_memory_docker_dir=<string> path to cgroup directory for docker (default: "/sys/fs/cgroup/memory/docker/")
+mem_check_interval_seconds=<int> memory check interval in seconds (kernel needs to support that) (default: -1)
+```
