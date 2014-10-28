@@ -3,14 +3,19 @@
 Docker images can be created either with Dockerfiles or manually by making a snapshot of a container.
 
 ### Dockerfiles
-Dockerfiles contain installation instructions (similar to a Bash script) that are used to build Docker images. Each RUN instruction is executed in its own container. The filesystem modifications of each container are saved in an image layer. The resulting image from this build process consists of multiple layers representing the history of the build process.
+Dockerfiles contain installation instructions (similar to a Bash script) that are used to build Docker images. An example Dockerfile can be found here (a link with more example is provided below): 
+
+[https://github.com/MG-RAST/Skyport/blob/master/dockerfiles/velvet/Dockerfile](https://github.com/MG-RAST/Skyport/blob/master/dockerfiles/velvet/Dockerfile)
+
+Each RUN instruction is executed in its own container. The filesystem modifications of each container are saved in an image layer. The resulting image from this build process consists of multiple layers representing the history of the build process.
 
 A simple example to install velvet from the ubuntu repository:
+
 ```shell
 docker build -t skyport/velvet:1.2.10 https://raw.githubusercontent.com/MG-RAST/Skyport/master/dockerfiles/velvet/Dockerfile
 ```
 
-Examples for such Dockerfiles can be found 
+Other examples for such Dockerfiles can be found here:
 
 [https://github.com/MG-RAST/Skyport/tree/master/dockerfiles](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles)
 
