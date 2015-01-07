@@ -1,0 +1,2 @@
+
+Skyport app definitions make it possible to invoke command line tools via function calls. This abstraction layer makes it easier to reuse tools and connect outputs and inputs of the tools to create scientific workflows with Skyport. 
