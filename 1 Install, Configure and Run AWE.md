@@ -2,7 +2,7 @@
 You can either use docker to install AWE or do a manual installation.
 
 ## 1.0 Dockerfiles
- The dockerfiles for AWE server and AWE client can found here:
+ The dockerfiles for AWE server and AWE client can be found here:
 
 [https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-client](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-client)
 
