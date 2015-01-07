@@ -38,7 +38,7 @@ hg clone -u release https://code.google.com/p/go
 cd ~/go/src ./all.bash
 export GOPATH=/home/<user>/gopath
 export PATH=$PATH:/home/<user>/go/bin:/home/<user>/gopath/bin
-export PATH=$PATH:/home/<user>/gopath/src/github.com/MG-RAST/AWE/utils
+export PATH=$PATH:${GOPATH}/src/github.com/MG-RAST/AWE/utils
 ```
 
 Note:
@@ -47,9 +47,23 @@ Note:
 
 ## 1.3 Get AWE source code and install
 
-<code>go get github.com/MG-RAST/AWE/...</code>
+```bash
+go get github.com/MG-RAST/AWE/...
+```
+or, if you want to include the git commit number in the binary
+
+```bash
+export GITHASH=$(git -C ${GOPATH}/src/github.com/MG-RAST/AWE rev-parse HEAD)
+echo ${GITHASH}
+go get -ldflags "-X github.com/MG-RAST/AWE/lib/conf.GIT_COMMIT_HASH ${GITHASH}" github.com/MG-RAST/AWE/...
+```
 	
-* both awe-server and awe-client binaries are compiled at this point
+Both awe-server and awe-client binaries are compiled at this point. Test with:
+
+```bash
+${GOPATH}/bin/awe-client --help
+${GOPATH}/bin/awe-client --show_git_commit_hash
+```
 
 ## 1.4 Get Shock source code and install
 
