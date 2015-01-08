@@ -56,11 +56,31 @@ Input is an array of "input resources". Each input resource has a type and a nam
 ```
 Example of a resource input of type list. [Complete example](https://github.com/MG-RAST/Skyport/blob/master/app_definitions/MG-RAST/bowtie.json)
 
-Each input resource creates variables that can be used like Shell environment variables. For example, the first input resource with the name "INPUT-FILE", generates the variable "${INPUT-FILE}" that evaluates to the local filesystem filename. In addition, appending suffixes .host, .node and .url can be appended to the variable name to generate shock host url, shock node identifier or the complete url of the input resource. (Example: ${INPUT-FILE.host})
+Each input resource creates variables that can be used like Shell environment variables. For example, the first input resource with the name "INPUT-FILE", generates the variable "${INPUT-FILE}" that evaluates to the local filesystem filename. In addition, appending suffixes .host, .node and .url to the variable name generates shock host URL, shock node identifier and the complete URL of the input resource. (Example: ${INPUT-FILE.host} gives URL of Shock server)
 
 
 
+### Variables ###
 
+Default variables:
+
+```text
+${NumCPU}    Number of cores on machine
+${datatoken} Shock authentication token (useful in combination with ".node")
+${arguments} Uses all resources to automatically create --name=value  (in development)
+```
+Function variable:
+```text
+${remove_extension:FILENAME}   Removes extension (suffix) including the dot. Will remove only one dot.
+Example A: ${remove_extension:helloworld.txt}   Produces "helloworld"
+Example B: ${remove_extension:${INPUT}}.fasta   Remove any existing suffix and append ".fasta" 
+```
+Typical use case of "remove_extension" is the generation of output filenames that have the same prefix as the input filename. Two file extension can be removed with ${remove_extension:${remove_extension:FILENAME}}. If filename has no extension left, filename will not be changed.
+
+Define variables:
+```text
+"variables" : [{ "PREFIX" : "${remove_extension:${INPUT}}.bowtie_db"}],
+```
 
 ### Supported version string formats (TODO) ###
 
@@ -70,6 +90,7 @@ Examples:
 1.0.1 > 1.0.0
 1.0.1 > 1.0.1b
 20140203 > 20140202
+beta > alpha
 ```
 
 
