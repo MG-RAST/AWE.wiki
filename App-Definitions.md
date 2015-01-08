@@ -45,7 +45,7 @@ Each app definition under "commands" specifies inputs, outputs and the actual co
 ``` 
 [For complete example see here](https://github.com/MG-RAST/Skyport/blob/master/app_definitions/QIIME.json)
 
-Input is an array of "input resources". Each input resource has a type and a name. Other keys such as "default_value" and "description" are optional. Supported types currently are "file", "string" and "list". "list" specifies a list of input resources, that allows an app function to accept a variable number of input files. Elements of a list are input resources, but cannot be a list type themselves.
+Input is an array of "input resources". Each input resource has a type and a name. Other keys such as "default_value" and "description" are optional. Supported types currently are "file", "string" and "list". Type "file" refers to files in Shock and "string" are normal string arguments. Numeric arguments would currently also be specified as a string. The "list" type specifies a list of input resources, that allows an app function to accept a variable number of input files. Elements of a list are input resources, but cannot be a list type themselves.
 
 ```text
 {
@@ -58,7 +58,14 @@ Example of a resource input of type list. [Complete example](https://github.com/
 
 Each input resource creates variables that can be used like Shell environment variables. For example, the first input resource with the name "INPUT-FILE", generates the variable "${INPUT-FILE}" that evaluates to the local filesystem filename. In addition, appending suffixes .host, .node and .url to the variable name generates shock host URL, shock node identifier and the complete URL of the input resource. (Example: ${INPUT-FILE.host} gives URL of Shock server)
 
-
+Files that are passed as an argument to an app are stored on the local filesystem of the AWE worker using the filename specified in the Shock node. This can be overwritten with "filename":
+```text
+{ 
+    "type"     : "file",
+    "name"     : "INPUT-FILE",
+    "filename" : "fixed.dat"
+}
+```
 
 ### Variables ###
 
