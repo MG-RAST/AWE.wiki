@@ -84,10 +84,14 @@ Example B: ${remove_extension:${INPUT}}.fasta   Remove any existing suffix and a
 ```
 Typical use case of "remove_extension" is the generation of output filenames that have the same prefix as the input filename. Two file extension can be removed with ${remove_extension:${remove_extension:FILENAME}}. If filename has no extension left, filename will not be changed.
 
-Define variables:
+Variable definition:
+
+Variables can be defined in an array of collections of key/value pairs. The outer array ensures evaluation of variables in a specific order if needed. The inner collection does not guarantee a specific order.
 ```text
 "variables" : [{ "PREFIX" : "${remove_extension:${INPUT}}.bowtie_db"}],
 ```
+This example defines variable ${PREFIX}.
+
 
 ### Execution Script ###
 "cmd_script" is an array of strings that are executed in an auto-generated bash script. 
