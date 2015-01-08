@@ -14,10 +14,10 @@ An app definition package specifies the docker image ("dockerimage") and the fun
 }
 ```
 
-### "dockerimage" field###
+### "dockerimage" ###
 The "dockerimage" field identifies the docker image stored in the Shock server that contains all tools. Please see ... for documentation on how to store docker images in Shock. The "dockerimage" identifier is used by the AWE workers to download docker images from Shock. It has to have the format "REPO/NAME:VERSIONTAG". "REPO" could be something like a user name, "NAME" should be a tool or package name and "VERSIONTAG" a version number preferably using the version string format specified at the end of this document. VERSIONTAG can either be a specific version number or the keyword "latest", for example, "skyport/bowtie2:latest". In that case the AWE worker will try to find 
 
-### app definition ###
+### "commands" ###
 Each app definition specifies inputs, outputs and the actual command line needed to invoke the tool. The field "variables" provides an optional mechanism to define variables to be used in the command line or in output file names.
 
 "input"
