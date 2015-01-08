@@ -89,6 +89,52 @@ Define variables:
 "variables" : [{ "PREFIX" : "${remove_extension:${INPUT}}.bowtie_db"}],
 ```
 
+### Execution Script ###
+"cmd_script" is an array of strings that are executed in an auto-generated bash script. 
+
+```text
+"variables" :
+    [
+        { 
+            "DBPREFIX" : "${remove_extension:${remove_extension:${DB.1.bt2}}}",
+            "OUTPUT" : "${remove_extension:${INPUT}}.sam"
+        }
+    ],
+"cmd_script" : 
+    [
+        "bowtie2 -x ${DBPREFIX} -f ${INPUT} -S ${OUTPUT}"
+    ],
+```
+Example: [Bowtie2.json](https://github.com/MG-RAST/Skyport/blob/master/app_definitions/Bowtie2.json)
+
+At the moment all tools are invoked via such a bash script. This provides flexibility and can avoid the need of deploying a wrapper script onto the Docker image. While we think this is a useful feature, in particular when working with third-party images, it also means that each image must come with Bash installed. This is the case with standard base images such as ubuntu, but not necessarily with very minimalistic "scratch" images that consist only of statically compiled binaries. We will add the ability to support those images in the near future.
+
+### Outputs ###
+
+```text
+"outputs" : [
+    {
+        "name": "assembly.coverage",
+        "filename" : "${job_id}.075.assembly.coverage",
+        "attrfile" : "${job_id}.075.assembly.coverage.json"
+    },
+    {
+        "name": "qc.stats",
+        "filename" : "${job_id}.075.qc.stats",
+        "attrfile" : "${job_id}.075.qc.stats.json"
+    },
+    {
+        "name": "upload.stats",
+        "filename" : "${job_id}.075.upload.stats",
+        "attrfile" : "${job_id}.075.upload.stats.json"
+    }
+]
+```
+
+Similar to inputs, each output can have an abstract name. These names are helpful for connecting inputs and outputs of tasks in a workflow. "filename" is the important information that the AWE worker needs to find and upload compute results. "attrfile" specifies metadata in JSON format for the new Shock node. This optional file has to be created by the tool itself, it is not created by AWE.
+
+
+
 ### Supported version string formats (TODO) ###
 
 Examples:
