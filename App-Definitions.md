@@ -1,7 +1,8 @@
+##Skyport app definitions##
 
-Skyport app definitions make it possible to invoke command line tools via function calls. This abstraction layer makes it easier to reuse tools and connect outputs and inputs of the tools to create scientific workflows with Skyport. 
+Skyport app definitions make it possible to use function calls to invoke tools instead of command line syntax. This abstraction layer makes it easier to reuse tools and connect outputs and inputs of the tools to create scientific workflows with Skyport. 
 
-App definitions are organized in packages, representing the set of all functions provided by one Linux container. Each app definition file represents one file. For example [Bowtie2.json](https://github.com/MG-RAST/Skyport/blob/master/app_definitions/Bowtie2.json) is a package that contains Bowtie2 functions to build a bowtie index and to do a bowtie search. Function names are composed of package name (defined by the file nam), tool name and tool mode specifier. In the example of Bowtie2 the function names would be Bowtie2.bowtie2-build.default and Bowtie2.bowtie2.default. The lowest level, the tool mode specifier makes it possible use different app definitions for the same command line tool, if the syntax of then different modes are considerably different. It also could be used to implement app definitions for the same tool with different default parameter settings.
+App definitions are organized in packages, representing the set of all functions provided by one Linux container. Each app definition file represents one package. For example [Bowtie2.json](https://github.com/MG-RAST/Skyport/blob/master/app_definitions/Bowtie2.json) is a package that contains Bowtie2 functions to build a Bowtie index and to do a Bowtie search. Function names are composed of package name (defined by the file name), tool name and tool mode specifier. In the example of Bowtie2 the function names would be Bowtie2.bowtie2-build.default and Bowtie2.bowtie2.default. The lowest level, the tool mode specifier makes it possible use different app definitions for the same command line tool, if the syntax of then different modes are considerably different. It also could be used to implement app definitions for the same tool with different default parameter settings. The Bowtie example above does not make use of this functionality, thus the keyword "default" is used. Packages can be organized in sub directories. If package "mypackage" is saved in file mydir/mypackage.json, the package name will be "mydir/mypackage".
 
 An app definition package specifies the docker image ("dockerimage") and the functions ("commands") that are defined: 
 ```text
@@ -13,18 +14,55 @@ An app definition package specifies the docker image ("dockerimage") and the fun
 }
 ```
 
-The dockerimage field identifies a docker image stored in the Shock server. Please see ... for documentation on how to store docker images in Shock. This identifier is used by the AWE workers to download docker images from Shock. The dockerimage field has to have the format REPO/NAME:VERSIONTAG. VERSIONTAG can either be a specific version or the keyword "latest", for example, "skyport/bowtie2:latest". In that case the AWE worker will try to find 
+### "dockerimage" field###
+The "dockerimage" field identifies the docker image stored in the Shock server that contains all tools. Please see ... for documentation on how to store docker images in Shock. The "dockerimage" identifier is used by the AWE workers to download docker images from Shock. It has to have the format "REPO/NAME:VERSIONTAG". "REPO" could be something like a user name, "NAME" should be a tool or package name and "VERSIONTAG" a version number preferably using the version string format specified at the end of this document. VERSIONTAG can either be a specific version number or the keyword "latest", for example, "skyport/bowtie2:latest". In that case the AWE worker will try to find 
+
+### app definition ###
+Each app definition specifies inputs, outputs and the actual command line needed to invoke the tool. The field "variables" provides an optional mechanism to define variables to be used in the command line or in output file names.
+
+"input"
+```text
+"input" : [
+    { 
+    "type"	    : "file",
+    "name"	    : "INPUT-FILE"
+    },
+    {
+    "type"	    : "file",
+    "name"	    : "INPUT-PARAMETER"
+    },
+    { 
+    "type"	    : "string",
+    "name"	    : "IDENTITY",
+    "default_value" : "97",
+    "description"   : "percent identity"
+    },
+    { 
+    "type"	    : "string",
+    "name"	    : "OUTPUT-DIR",
+    "default_value" : "ucr",
+    "description"   : "output directory"
+    }
+],
+``` 
+[Link to source ](https://github.com/MG-RAST/Skyport/blob/master/app_definitions/QIIME.json)
+
+Input is an array of "input resources". Each input resource has a type and a name. Other keys such as "default_value" and "description" are optional. Supported types currently are "file", "string" and "list". "list" allows an app function to accept a variable number of input files.
+
+Each input resource creates variables that can be used like Shell environment variables. For example, the first input resource with the name "INPUT-FILE", generates the variable "${INPUT-FILE}" that evaluates to the local filesystem filename. In addition, appending suffixes .host, .node and .url can be appended to the variable name to generate shock host url, shock node identifier or the complete url of the input resource. (Example: ${INPUT-FILE.host})
 
 
 
 
 
-Supported version string formats (TODO)
+### Supported version string formats (TODO) ###
+
 Examples:
+```text
 2.0.0 > 1.0.0
 1.0.1 > 1.0.0
 1.0.1 > 1.0.1b
 20140203 > 20140202
-
+```
 
 
