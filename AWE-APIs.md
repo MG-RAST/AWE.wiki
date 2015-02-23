@@ -61,6 +61,10 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 
 <code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?clientgroup=\<new_cliengroup\></code>
 
+* Delete a job
+
+<code>curl -X DELETE http://\<awe_api_url\>/job/\<job_id\></code>
+
 * Delete all suspended jobs
 
 <code>curl -X DELETE http://\<awe_api_url\>/job/\<job_id\>?suspend</code>
