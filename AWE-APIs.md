@@ -67,7 +67,7 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 
 * Delete all suspended jobs
 
-<code>curl -X DELETE http://\<awe_api_url\>/job/\<job_id\>?suspend</code>
+<code>curl -X DELETE http://\<awe_api_url\>/job?suspend</code>
 
 * Delete all zombie jobs (“in-progress” jobs in mongodb but not in the queue)
 			
