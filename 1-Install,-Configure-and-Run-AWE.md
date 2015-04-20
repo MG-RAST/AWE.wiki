@@ -1,19 +1,26 @@
 # 1. Installation
-You can either use docker to install AWE or do a manual installation.
+You can either use docker to install AWE or do a manual installation. (Note that the AWE worker binary is named awe-client.)
 
 ## 1.0 Dockerfiles
- The dockerfiles for AWE server and AWE client can be found here:
+The Dockerfiles for AWE worker and AWE server can be found here:
 
-[https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-client](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-client)
+AWE worker and AWE server (without MongoDB):
+[https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe)
 
-[https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-server](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-server)
+AWE server _with_ MongoDB, depends on AWE base image above:
+[https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-server-with-mongodb](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-server-with-mongodb)
 
 Example:
 ```shell
-docker build -t skyport/awe-client:latest https://raw.githubusercontent.com/MG-RAST/Skyport/master/dockerfiles/awe-client/Dockerfile
-docker build -t skyport/awe-server:latest https://raw.githubusercontent.com/MG-RAST/Skyport/master/dockerfiles/awe-server/Dockerfile
+docker build -t skyport/awe:latest https://raw.githubusercontent.com/MG-RAST/Skyport/master/dockerfiles/awe/Dockerfile
+#only needed if you run MongoDB inside the AWE server container
+docker build -t skyport/awe-server:latest https://raw.githubusercontent.com/MG-RAST/Skyport/master/dockerfiles/awe-server-with-mongodb/Dockerfile
 ```
-More documentation on how to work with these Docker images will come soon.
+
+If you want to create minimal AWE containers that contain only a statically compiled binary without any OS base image, see this documentation:
+
+[https://github.com/wgerlach/AWE_develop](https://github.com/wgerlach/AWE_develop)
+
 
 ## 1.1 Install prerequisite software
 If you want to do a manual installation you can follow these instruction. The installation steps in the following are examples for Ubuntu.
