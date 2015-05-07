@@ -22,13 +22,13 @@ sudo service docker.io restart
 ```
 
 ### Get AWE image
-You can either use a pre-compiled image from Docker Hub, e.g.:
+You can either A) use a pre-compiled image from Docker Hub, e.g.:
 
 ```bash
 sudo docker pull skyport/awe
 ```
 
-Or compile from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
+Or B), compile from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
 
 AWE worker and AWE server (without MongoDB):
 [https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe)
