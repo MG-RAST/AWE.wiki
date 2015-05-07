@@ -53,7 +53,7 @@ The AWE worker will store files on the host in the DATADIR directory. The AWE se
 ```bash
 export DATADIR=/media/ephemeral/awe-client/
 mkdir -p ${DATADIR}
-/usr/bin/docker run --rm --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  skyport/awe /usr/local/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=<awe_server> --group=docker --supported_apps=*
+/usr/bin/docker run --rm --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  skyport/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=<awe_server> --group=docker --supported_apps=*
 ```
 
 
