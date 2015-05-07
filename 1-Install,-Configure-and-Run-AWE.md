@@ -1,7 +1,26 @@
 # 1. Installation
 You can either use docker to install AWE or do a manual installation. (Note that the AWE worker binary is named awe-client.)
 
-## 1.0 Dockerfiles
+## 1.0 Docker
+(instructions are experimental)
+The easiest way to install a AWE worker is to use precompiled images. Requirement is an installation of Docker, e.g. using ubuntu:
+
+```bash
+sudo apt-get update && sudo apt-get -y install docker.io
+```
+
+Docker requires quite some disk space, you can set these environment variables to tell docker to use ephemeral disk space in the docker config file, e.g. /etc/default/docker.io :
+```bash
+TMPDIR=/media/ephemeral/tmp/
+DOCKER_OPTS="-g=/media/ephemeral/docker"
+```
+
+Get AWE:
+```bash
+sudo docker pull skyport/awe
+```
+
+
 The Dockerfiles for AWE worker and AWE server can be found here:
 
 AWE worker and AWE server (without MongoDB):
@@ -20,14 +39,6 @@ docker build -t skyport/awe-server:latest https://raw.githubusercontent.com/MG-R
 If you want to create minimal AWE containers that contain only a statically compiled binary without any OS base image, see this documentation:
 
 [https://github.com/wgerlach/AWE_develop](https://github.com/wgerlach/AWE_develop)
-
-### ephemeral space for docker
-You can set these environment variables to tell docker to use ephemeral disk space in the docker config file, e.g. /etc/default/docker.io :
-```bash
-TMPDIR=/media/ephemeral/tmp/
-DOCKER_OPTS="-g=/media/ephemeral/docker"
-```
-
 
 ## 1.1 Install prerequisite software
 If you want to do a manual installation you can follow these instruction. The installation steps in the following are examples for Ubuntu.
