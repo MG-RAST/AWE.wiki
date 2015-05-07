@@ -21,6 +21,13 @@ If you want to create minimal AWE containers that contain only a statically comp
 
 [https://github.com/wgerlach/AWE_develop](https://github.com/wgerlach/AWE_develop)
 
+### ephemeral space for docker
+You can set these environment variables to tell docker to use ephemeral disk space in the docker config file, e.g. /etc/default/docker.io :
+```bash
+TMPDIR=/media/ephemeral/tmp/
+DOCKER_OPTS="-g=/media/ephemeral/docker"
+```
+
 
 ## 1.1 Install prerequisite software
 If you want to do a manual installation you can follow these instruction. The installation steps in the following are examples for Ubuntu.
