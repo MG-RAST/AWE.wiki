@@ -48,13 +48,25 @@ If you want to create minimal AWE containers that contain only a statically comp
 [https://github.com/wgerlach/AWE_develop](https://github.com/wgerlach/AWE_develop)
 
 ### Run AWE worker
-The AWE worker will store files on the host in the DATADIR directory. The AWE server url has to be specified:
+The AWE worker will store files on the host in the DATADIR directory. Do not forget to specifiy the AWE server url. This command will run AWE worker as a demonized container:
 
 ```bash
 export DATADIR=/media/ephemeral/awe-client/
 mkdir -p ${DATADIR}
-/usr/bin/docker run --rm --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  skyport/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=<awe_server> --group=docker --supported_apps=*
+/usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  skyport/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=<awe_server> --group=docker --supported_apps=*
 ```
+
+To run in foreground replace "-d" with "-t -i --rm" 
+```bash
+/usr/bin/docker run -t -i --rm --name ...
+```
+
+Verify the container is running:
+```bash
+sudo docker ps
+```
+
+
 
 
 ## 1.1 Install prerequisite software
