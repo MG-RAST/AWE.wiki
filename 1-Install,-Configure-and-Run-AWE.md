@@ -16,6 +16,10 @@ export TMPDIR=/media/ephemeral/tmp/
 export DOCKER_OPTS="-g=/media/ephemeral/docker"
 ```
 
+Create tmp dir:
+```bash
+mkdir /media/ephemeral/tmp/
+```
 And restart docker: 
 ```bash
 sudo service docker.io restart
