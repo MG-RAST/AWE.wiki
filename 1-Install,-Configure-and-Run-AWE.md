@@ -12,8 +12,8 @@ sudo apt-get update && sudo apt-get -y install docker.io
 Docker requires quite some disk space, you can set these environment variables to tell docker to use ephemeral disk space in the docker config file:
 ```bash
 # /etc/default/docker.io
-TMPDIR=/media/ephemeral/tmp/
-DOCKER_OPTS="-g=/media/ephemeral/docker"
+export TMPDIR=/media/ephemeral/tmp/
+export DOCKER_OPTS="-g=/media/ephemeral/docker"
 ```
 
 And restart docker: 
