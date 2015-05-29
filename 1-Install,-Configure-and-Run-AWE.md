@@ -199,3 +199,10 @@ e.g.
 * After above configuration, your web interface can be accessed by: http://140.221.84.148:8080/
 * You can use localhost as the ip address, but then you can only access the web interface from the local machine by http://localhost:8080
 
+# Notes
+To update vendorized code in AWE
+```bash
+cd AWE
+go get -v github.com/mjibson/party
+party -d vendor -c -u
+```
