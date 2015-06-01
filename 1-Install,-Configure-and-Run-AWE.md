@@ -1,13 +1,14 @@
 # 1. Installation
-The recommended installation method is with Docker. If you prefer a manual installation please use our Dockerfiles for instructions. Note that these Dockerfiles create statically compiled binaries that you can easily use without Docker. (Also note that the AWE worker binary is named awe-client.)
+The recommended installation method is with Docker. If you prefer a manual installation please use our Dockerfiles for instructions. Note that these Dockerfiles create statically compiled binaries that you can easily use without Docker. (Also note that the AWE worker binary is named awe-client.) 
 
-The easiest way to install AWE is to use docker images. Requirement is an installation of Docker, e.g. using ubuntu:
+## Docker
+To install Docker, e.g. using ubuntu:
 
 ```bash
 sudo apt-get update && sudo apt-get -y install docker.io
 ```
 
-Optional: Docker requires quite some disk space, you can set these environment variables to tell docker to use ephemeral disk space in the docker config file:
+**Optional:**<br>Docker requires quite some disk space, you can set these environment variables to tell docker to use ephemeral disk space in the docker config file:
 ```bash
 # /etc/default/docker.io
 export TMPDIR=/media/ephemeral/tmp/
