@@ -30,7 +30,7 @@ Download AWE image from DockerHub:
 sudo docker pull skyport/awe
 ```
 
-Optional: You can also build the image on you own from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
+**Optional:**<br> You can also build the image on you own from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
 
 AWE worker and AWE server:
 [https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe)
