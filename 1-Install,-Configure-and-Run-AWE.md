@@ -1,7 +1,7 @@
 # 1. Installation
 You can either use docker to install AWE or do a manual installation. (Note that the AWE worker binary is named awe-client.)
 
-## 1.0 Docker
+## 1.0 Docker-based installation
 (instructions are experimental)
 The easiest way to install a AWE worker is to use docker images. Requirement is an installation of Docker, e.g. using ubuntu:
 
@@ -73,7 +73,7 @@ sudo docker ps
 
 
 
-## 1.1 Install prerequisite software
+## 1.1 Installation without Docker
 If you want to do a manual installation you can follow these instruction. The installation steps in the following are examples for Ubuntu.
 
 ```shell
@@ -82,7 +82,7 @@ sudo apt-get -y install mongodb-server bzr make gcc mercurial git
 
 Note that mongodb-server is only needed for the AWE server.
 
-## 1.2 Install	Go programming language:
+### 1.1.1 Install Go programming language:
 ```bash
 apt-get install golang
 ```
@@ -103,7 +103,7 @@ Note:
 * replace \<user\> with proper user name 
 * Optional: edit .bashrc to export above environmental variable automatically for future use 
 
-## 1.3 Get AWE source code and install
+### 1.1.2 Get AWE source code and install
 
 ```bash
 go get github.com/MG-RAST/AWE/...
@@ -123,7 +123,7 @@ ${GOPATH}/bin/awe-client --help
 ${GOPATH}/bin/awe-client --show_git_commit_hash
 ```
 
-## 1.4 Get Shock source code and install
+### 1.1.3 Get Shock source code and install
 
 <code>go get github.com/MG-RAST/Shock/...</code>
 	
