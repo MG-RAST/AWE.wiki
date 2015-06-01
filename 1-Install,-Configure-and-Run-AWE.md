@@ -1,15 +1,13 @@
 # 1. Installation
-You can either use docker to install AWE or do a manual installation. (Note that the AWE worker binary is named awe-client.)
+The recommended installation method is with Docker. If you prefer a manual installation please use our Dockerfiles for instructions. Note that these Dockerfiles create statically compiled binaries that you can easily use without Docker. (Also note that the AWE worker binary is named awe-client.)
 
-## 1.0 Docker-based installation
-(instructions are experimental)
-The easiest way to install a AWE worker is to use docker images. Requirement is an installation of Docker, e.g. using ubuntu:
+The easiest way to install AWE is to use docker images. Requirement is an installation of Docker, e.g. using ubuntu:
 
 ```bash
 sudo apt-get update && sudo apt-get -y install docker.io
 ```
 
-Docker requires quite some disk space, you can set these environment variables to tell docker to use ephemeral disk space in the docker config file:
+Optional: Docker requires quite some disk space, you can set these environment variables to tell docker to use ephemeral disk space in the docker config file:
 ```bash
 # /etc/default/docker.io
 export TMPDIR=/media/ephemeral/tmp/
@@ -25,34 +23,32 @@ And restart docker:
 sudo service docker.io restart
 ```
 
-### Get AWE image
-You can either A) use a pre-compiled image from Docker Hub, e.g.:
-
+## Get AWE Docker image
+Download AWE image from DockerHub:
 ```bash
 sudo docker pull skyport/awe
 ```
 
-Or B), compile from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
+Optional: You can also build the image on you own from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
 
-AWE worker and AWE server (without MongoDB):
+AWE worker and AWE server:
 [https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe)
 
-AWE server _with_ MongoDB, depends on AWE base image above:
-[https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-server-with-mongodb](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe-server-with-mongodb)
+MongoDB:
+[https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/mongodb](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/mongodb)
 
 Example:
 ```shell
 docker build -t skyport/awe:latest https://raw.githubusercontent.com/MG-RAST/Skyport/master/dockerfiles/awe/Dockerfile
-#only needed if you run MongoDB inside the AWE server container
-docker build -t skyport/awe-server:latest https://raw.githubusercontent.com/MG-RAST/Skyport/master/dockerfiles/awe-server-with-mongodb/Dockerfile
 ```
 
 If you want to create minimal AWE containers that contain only a statically compiled binary without any OS base image, see this documentation:
 
 [https://github.com/wgerlach/AWE_develop](https://github.com/wgerlach/AWE_develop)
 
-### Run AWE worker
-The AWE worker will store files on the host in the DATADIR directory. Do not forget to specifiy the AWE server url. This command will run AWE worker as a demonized container:
+# 2. Run AWE
+## AWE worker
+The AWE worker will store files on the host in the DATADIR directory. Do not forget to specifiy the AWE server url. Here the AWE worker is completely configured by command line parameters and does not need a configuration file.  This command will run AWE worker as a demonized container:
 
 ```bash
 export DATADIR=/media/ephemeral/awe-client/
@@ -71,106 +67,61 @@ sudo docker ps
 ```
 
 
+## AWE server
 
-
-## 1.1 Installation without Docker
-If you want to do a manual installation you can follow these instruction. The installation steps in the following are examples for Ubuntu.
-
-```shell
-sudo apt-get -y install mongodb-server bzr make gcc mercurial git
-```
-
-Note that mongodb-server is only needed for the AWE server.
-
-### 1.1.1 Install Go programming language:
-```bash
-apt-get install golang
-```
-
-or
-
-```bash
-cd ~
-mkdir -p ~/gopath
-hg clone -u release https://code.google.com/p/go
-cd ~/go/src ./all.bash
-export GOPATH=/home/<user>/gopath
-export PATH=$PATH:/home/<user>/go/bin:/home/<user>/gopath/bin
-export PATH=$PATH:${GOPATH}/src/github.com/MG-RAST/AWE/utils
-```
-
-Note:
-* replace \<user\> with proper user name 
-* Optional: edit .bashrc to export above environmental variable automatically for future use 
-
-### 1.1.2 Get AWE source code and install
-
-```bash
-go get github.com/MG-RAST/AWE/...
-```
-or, if you want to include the git commit number in the binary
-
-```bash
-export GITHASH=$(git -C ${GOPATH}/src/github.com/MG-RAST/AWE rev-parse HEAD)
-echo ${GITHASH}
-go get -ldflags "-X github.com/MG-RAST/AWE/lib/conf.GIT_COMMIT_HASH ${GITHASH}" github.com/MG-RAST/AWE/...
-```
-	
-Both awe-server and awe-client binaries are compiled at this point. Test with:
-
-```bash
-${GOPATH}/bin/awe-client --help
-${GOPATH}/bin/awe-client --show_git_commit_hash
-```
-
-### 1.1.3 Get Shock source code and install
-
-<code>go get github.com/MG-RAST/Shock/...</code>
-	
-* Shock can be installed on different machine, following step 1.1, 1.2, and 1.4
-* For detailed Shock configuration, please refer https://github.com/MG-RAST/Shock
-
-# 2. Configure AWE
-
-awe-server config file template:
+### awe-server configuration file template:
 
 https://raw.githubusercontent.com/MG-RAST/AWE/master/templates/awes.cfg.template
 
-awe-client config file template:
-
-https://raw.githubusercontent.com/MG-RAST/AWE/master/templates/awec.cfg.template
-
-Config file specification is available at:
+Config file specification is available at, or use "awe-server --help"
 
 https://github.com/MG-RAST/AWE/wiki/AWE-config-file-manual
 
-# 3. Run AWE server and clients
+### MongoDB	
+AWE server requires a MongoDB instance:
 
-## 3.1	Run awe-server
-	
-1. Make sure local accessible MongoDB is	running	
-2. Make sure at	least one Shock	instance is running and	accessible via http	
-3. Start awe-server by command:	
+Dowload/build MongoDB image:
+```shell
+docker pull skyport/mongodb
+or
+docker build -t skyport/mongodb:latest https://raw.githubusercontent.com/MG-RAST/Skyport/master/dockerfiles/mongodb/Dockerfile
+```
 
-<code>awe-server –conf \<path/to/cfg\> [-recover] [-dev] [-debug 0-3]</code>
-	
-Options:	
--recover: if this flag is set,	awe-server will	automatically recover the queue before last time it was shut down.
--debug:	set the	debug log level	from 0	to 3, by default debug log is not printed
--dev: print simple queue statistics to stdout every 10 seconds
-	
-## 3.2	Run awe-client
+MongoDB example invocation:
+```bash
+docker run -d --name awe-mongodb -v /media/ephemeral/awe-server/mongodb/:/data/db --expose=27017 skyport/mongodb:latest /usr/bin/mongod
+```
 
-<code> awe-client –conf \<path/to/cfg\> [-profile \<path/to/profile\>] [-debug 0-3]</code>
+
+### Shock
+For installation and configuration of Shock, please refer to https://github.com/MG-RAST/Shock
+
+### Execute AWE server
+
+Replace variable: ${PUBLIC_IPV4} !
+```bash
+/usr/bin/docker run --rm --name awe-server -p 80:80 -p 8001:8001 -v /media/ephemeral/awe-server/awe-server.cfg:/awe-config/awe-server.cfg -v /media/ephemeral/awe-server/data/:/mnt/data/awe/  --link=awe-mongodb:mongodb  skyport/awe:latest /gopath/bin/awe-server --hosts=mongodb  --debuglevel=1 --conf=/awe-config/awe-server.cfg  --use_app_defs=yes --site-port=80 --api-port=8001 --api-url=http://${PUBLIC_IPV4}:8001 --site-url=http://${PUBLIC_IPV4}:80 --title=myAWEserver --recover
+```
+Comments:<br>
+port 80: AWE server monitor<br>
+port 8001: AWE server API<br>
+"-v" mounts host to container directories <br>
+"--link" connects AWE server and mongodb
+
 	
-## 3.3	Check logs	
+AWE options:	
+--recover: if this flag is set,	awe-server will	automatically recover the queue before last time it was shut down.
+--debug:	set the	debug log level	from 0	to 3, by default debug log is not printed
+--dev: print simple queue statistics to stdout every 10 seconds
 	
+
+Check logs:	
 * Log location: \<path/to/awe/logs\> configured in config file.
-	
 * Log types: access.log, error.log, debug.log, event.log, perf.log
 
 
 # 4. AWE Web Monitor
+TODO: this requires update, this is partly automatic now.
 
 # 4.1 Configure the web interfaces and monitor jobs with web monitor
 **WARNING**: Soon deprecated. The default configuration will be automatically set up and does only require the port to be defined on which the AWE Monitor listens.
