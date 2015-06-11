@@ -33,14 +33,14 @@ sudo docker pull mgrast/awe
 **Optional:**<br> You can also build the image on you own from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
 
 AWE worker and AWE server:
-[https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/awe)
+[https://github.com/MG-RAST/AWE/tree/master/dockerfiles/awe](https://github.com/MG-RAST/AWE/tree/master/dockerfiles/awe)
 
 MongoDB:
-[https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/mongodb](https://github.com/MG-RAST/Skyport/tree/master/dockerfiles/mongodb)
+[https://github.com/MG-RAST/AWE/tree/master/dockerfiles/mongodb](https://github.com/MG-RAST/AWE/tree/master/dockerfiles/mongodb)
 
 Example:
 ```shell
-docker build -t skyport/awe:latest https://raw.githubusercontent.com/MG-RAST/Skyport/master/dockerfiles/awe/Dockerfile
+docker build -t mgrast/awe:latest https://raw.githubusercontent.com/MG-RAST/AWE/master/dockerfiles/awe/Dockerfile
 ```
 
 If you want to create minimal AWE containers that contain only a statically compiled binary without any OS base image, see this documentation:
@@ -54,7 +54,7 @@ The AWE worker will store files on the host in the DATADIR directory. Do not for
 ```bash
 export DATADIR=/media/ephemeral/awe-client/
 mkdir -p ${DATADIR}
-/usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  skyport/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=<awe_server> --group=docker --supported_apps=*
+/usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=<awe_server> --group=docker --supported_apps=*
 ```
 
 To run in foreground replace "-d" with "-t -i --rm" 
@@ -83,14 +83,14 @@ AWE server requires a MongoDB instance:
 
 Dowload/build MongoDB image:
 ```shell
-docker pull skyport/mongodb
+docker pull mgrast/mongodb
 or
-docker build -t skyport/mongodb:latest https://raw.githubusercontent.com/MG-RAST/Skyport/master/dockerfiles/mongodb/Dockerfile
+docker build -t mgrast/mongodb:latest https://raw.githubusercontent.com/MG-RAST/AWE/master/dockerfiles/mongodb/Dockerfile
 ```
 
 MongoDB example invocation:
 ```bash
-docker run -d --name awe-mongodb -v /media/ephemeral/awe-server/mongodb/:/data/db --expose=27017 skyport/mongodb:latest /usr/bin/mongod
+docker run -d --name awe-mongodb -v /media/ephemeral/awe-server/mongodb/:/data/db --expose=27017 mgrast/mongodb:latest /usr/bin/mongod
 ```
 
 
@@ -101,7 +101,7 @@ For installation and configuration of Shock, please refer to https://github.com/
 
 Replace variable: ${PUBLIC_IPV4} !
 ```bash
-/usr/bin/docker run --rm --name awe-server -p 80:80 -p 8001:8001 -v /media/ephemeral/awe-server/awe-server.cfg:/awe-config/awe-server.cfg -v /media/ephemeral/awe-server/data/:/mnt/data/awe/  --link=awe-mongodb:mongodb  skyport/awe:latest /gopath/bin/awe-server --hosts=mongodb  --debuglevel=1 --conf=/awe-config/awe-server.cfg  --use_app_defs=yes --site-port=80 --api-port=8001 --api-url=http://${PUBLIC_IPV4}:8001 --site-url=http://${PUBLIC_IPV4}:80 --title=myAWEserver --recover
+/usr/bin/docker run --rm --name awe-server -p 80:80 -p 8001:8001 -v /media/ephemeral/awe-server/awe-server.cfg:/awe-config/awe-server.cfg -v /media/ephemeral/awe-server/data/:/mnt/data/awe/  --link=awe-mongodb:mongodb  mgrast/awe:latest /gopath/bin/awe-server --hosts=mongodb  --debuglevel=1 --conf=/awe-config/awe-server.cfg  --use_app_defs=yes --site-port=80 --api-port=8001 --api-url=http://${PUBLIC_IPV4}:8001 --site-url=http://${PUBLIC_IPV4}:80 --title=myAWEserver --recover
 ```
 Comments:<br>
 port 80: AWE server monitor<br>
