@@ -27,7 +27,7 @@ sudo service docker.io restart
 ## Get AWE Docker image
 Download AWE image from DockerHub:
 ```bash
-sudo docker pull skyport/awe
+sudo docker pull mgrast/awe
 ```
 
 **Optional:**<br> You can also build the image on you own from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
