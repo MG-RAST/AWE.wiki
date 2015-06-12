@@ -74,7 +74,7 @@ sudo docker ps
 ```
 
 
-## AWE server
+## 3.2 AWE server
 
 Start Mongodb
 ```bash
@@ -92,6 +92,11 @@ export TITLE="my server"
 export PUBLIC_IPV4=<PUBLIC IP>
 docker run --rm --name awe-server -p 80:80 -p 8001:8001 -v /media/ephemeral/awe-server/awe-server.cfg:/awe-config/awe-server.cfg -v /media/ephemeral/awe-server-%i/data/:/mnt/data/awe/ --link=awe-server-mongodb:mongodb mgrast/awe /gopath/bin/awe-server --hosts=mongodb --debuglevel=1 --conf=/awe-config/awe-server.cfg --use_app_defs=yes --site-port=80 --api-port=8001 --api-url=http://${PUBLIC_IPV4}:8001 --site-url=http://${PUBLIC_IPV4}:80 --title=${TITLE}
 ```
+Comments:<br>
+port 80: AWE server monitor<br>
+port 8001: AWE server API<br>
+"-v" mounts host to container directories <br>
+"--link" connects AWE server and mongodb
 
 If you run awe server binary directly, note that you will need the "site" sub-directory in the AWE git repository (https://github.com/MG-RAST/AWE/tree/master/site) to use the AWE monitor.
 
@@ -105,22 +110,7 @@ Config file specification is available at, or use "awe-server --help"
 https://github.com/MG-RAST/AWE/wiki/AWE-config-file-manual
 
 
-### Shock
-For installation and configuration of Shock, please refer to https://github.com/MG-RAST/Shock
 
-### Execute AWE server
-
-Replace variable: ${PUBLIC_IPV4} !
-```bash
-/usr/bin/docker run --rm --name awe-server -p 80:80 -p 8001:8001 -v /media/ephemeral/awe-server/awe-server.cfg:/awe-config/awe-server.cfg -v /media/ephemeral/awe-server/data/:/mnt/data/awe/  --link=awe-mongodb:mongodb  mgrast/awe:latest /gopath/bin/awe-server --hosts=mongodb  --debuglevel=1 --conf=/awe-config/awe-server.cfg  --use_app_defs=yes --site-port=80 --api-port=8001 --api-url=http://${PUBLIC_IPV4}:8001 --site-url=http://${PUBLIC_IPV4}:80 --title=myAWEserver --recover
-```
-Comments:<br>
-port 80: AWE server monitor<br>
-port 8001: AWE server API<br>
-"-v" mounts host to container directories <br>
-"--link" connects AWE server and mongodb
-
-	
 AWE options:	
 --recover: if this flag is set,	awe-server will	automatically recover the queue before last time it was shut down.
 --debug:	set the	debug log level	from 0	to 3, by default debug log is not printed
@@ -161,6 +151,12 @@ e.g.
 * 140.221.84.148:8000 is the external server API URL. 
 * After above configuration, your web interface can be accessed by: http://140.221.84.148:8080/
 * You can use localhost as the ip address, but then you can only access the web interface from the local machine by http://localhost:8080
+
+
+### 5 Shock
+For installation and configuration of Shock, please refer to https://github.com/MG-RAST/Shock
+
+
 
 # Notes
 To update vendorized code in AWE
