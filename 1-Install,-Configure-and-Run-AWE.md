@@ -1,7 +1,6 @@
 # 1. Install Docker
-The recommended installation method is with Docker. If you prefer a manual installation please use our Dockerfiles for instructions. Note that these Dockerfiles create statically compiled binaries that you can easily use without Docker. (Also note that the AWE worker binary is named awe-client.) 
+The recommended installation method for AWE is with Docker. Alternatively you can run the AWE binaries directly. If you prefer a manual installation please use our Dockerfiles for instructions. Note that these Dockerfiles create statically compiled binaries that you can easily extract. (Also note that the AWE worker binary is named awe-client.) 
 
-## Docker
 To install Docker, e.g. using ubuntu:
 
 ```bash
@@ -24,7 +23,7 @@ And restart docker:
 sudo service docker.io restart
 ```
 
-# 2. Get AWE Docker image and/or binaries
+# 2. Get AWE Docker image / binaries
 Download AWE image from DockerHub:
 ```bash
 sudo docker pull mgrast/awe
@@ -154,7 +153,7 @@ e.g.
 * You can use localhost as the ip address, but then you can only access the web interface from the local machine by http://localhost:8080
 
 
-### 5 Shock
+# 5 Shock
 For installation and configuration of Shock, please refer to https://github.com/MG-RAST/Shock
 
 
