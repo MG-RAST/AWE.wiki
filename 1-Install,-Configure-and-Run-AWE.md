@@ -1,4 +1,4 @@
-# 1. Installation
+# 1. Install Docker
 The recommended installation method is with Docker. If you prefer a manual installation please use our Dockerfiles for instructions. Note that these Dockerfiles create statically compiled binaries that you can easily use without Docker. (Also note that the AWE worker binary is named awe-client.) 
 
 ## Docker
@@ -24,10 +24,11 @@ And restart docker:
 sudo service docker.io restart
 ```
 
-## Get AWE Docker image
+# 2. Get AWE Docker image and/or binaries
 Download AWE image from DockerHub:
 ```bash
 sudo docker pull mgrast/awe
+sudo docker pull mgrast/mongodb # only needed for AWE server
 ```
 
 **Optional:**<br> You can also build the image on you own from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
@@ -38,18 +39,23 @@ AWE worker and AWE server:
 MongoDB:
 [https://github.com/MG-RAST/AWE/tree/master/dockerfiles/mongodb](https://github.com/MG-RAST/AWE/tree/master/dockerfiles/mongodb)
 
-Example:
+Example to build image:
 ```shell
 docker build -t mgrast/awe:latest https://raw.githubusercontent.com/MG-RAST/AWE/master/dockerfiles/awe/Dockerfile
 ```
+## Binaries
+Either download binaries for the latest tagged version from github [https://github.com/MG-RAST/AWE/releases/latest)](https://github.com/MG-RAST/AWE/releases/latest), or extract the very latest version from the Dockerimage:
 
-If you want to create minimal AWE containers that contain only a statically compiled binary without any OS base image, see this documentation:
+```bash
+docker create --name awe mgrast/awe
+docker cp awe:/gopath/bin/awe-server .
+docker cp awe:/gopath/bin/awe-client .
+```
 
-[https://github.com/wgerlach/AWE_develop](https://github.com/wgerlach/AWE_develop)
 
-# 2. Run AWE
-## AWE worker
-The AWE worker will store files on the host in the DATADIR directory. Do not forget to specifiy the AWE server url. Here the AWE worker is completely configured by command line parameters and does not need a configuration file.  This command will run AWE worker as a demonized container:
+# 3. Run AWE
+## 3.1 AWE worker
+This example assumes you run the AWE worker in a container. The AWE worker will store files on the host in the DATADIR directory. Do not forget to specifiy the AWE server url. Here the AWE worker is completely configured by command line parameters and does not need a configuration file.  This command will run AWE worker as a demonized container:
 
 ```bash
 export DATADIR=/media/ephemeral/awe-client/
@@ -70,6 +76,26 @@ sudo docker ps
 
 ## AWE server
 
+Start Mongodb
+```bash
+/usr/bin/docker run --rm --name awe-server-mongodb -v /media/ephemeral/awe-server-%i/mongodb/:/data/db --expose=27017 mgrast/mongodb /usr/bin/mongod
+```
+
+Get AWE server configuration
+```bash
+/usr/bin/curl -o /media/ephemeral/awe-server/awe-server.cfg https://raw.githubusercontent.com/MG-RAST/AWE/master/templates/awes.cfg.template
+```
+
+Start AWE server
+```bash
+export TITLE="my server"
+export PUBLIC_IPV4=<PUBLIC IP>
+docker run --rm --name awe-server -p 80:80 -p 8001:8001 -v /media/ephemeral/awe-server/awe-server.cfg:/awe-config/awe-server.cfg -v /media/ephemeral/awe-server-%i/data/:/mnt/data/awe/ --link=awe-server-mongodb:mongodb mgrast/awe /gopath/bin/awe-server --hosts=mongodb --debuglevel=1 --conf=/awe-config/awe-server.cfg --use_app_defs=yes --site-port=80 --api-port=8001 --api-url=http://${PUBLIC_IPV4}:8001 --site-url=http://${PUBLIC_IPV4}:80 --title=${TITLE}
+```
+
+If you run awe server binary directly, note that you will need the "site" sub-directory in the AWE git repository (https://github.com/MG-RAST/AWE/tree/master/site) to use the AWE monitor.
+
+
 ### awe-server configuration file template:
 
 https://raw.githubusercontent.com/MG-RAST/AWE/master/templates/awes.cfg.template
@@ -77,21 +103,6 @@ https://raw.githubusercontent.com/MG-RAST/AWE/master/templates/awes.cfg.template
 Config file specification is available at, or use "awe-server --help"
 
 https://github.com/MG-RAST/AWE/wiki/AWE-config-file-manual
-
-### MongoDB	
-AWE server requires a MongoDB instance:
-
-Dowload/build MongoDB image:
-```shell
-docker pull mgrast/mongodb
-or
-docker build -t mgrast/mongodb:latest https://raw.githubusercontent.com/MG-RAST/AWE/master/dockerfiles/mongodb/Dockerfile
-```
-
-MongoDB example invocation:
-```bash
-docker run -d --name awe-mongodb -v /media/ephemeral/awe-server/mongodb/:/data/db --expose=27017 mgrast/mongodb:latest /usr/bin/mongod
-```
 
 
 ### Shock
