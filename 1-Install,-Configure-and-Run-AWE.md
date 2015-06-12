@@ -78,19 +78,20 @@ sudo docker ps
 
 Start Mongodb
 ```bash
-/usr/bin/docker run --rm --name awe-server-mongodb -v /media/ephemeral/awe-server-%i/mongodb/:/data/db --expose=27017 mgrast/mongodb /usr/bin/mongod
+export DATADIR="/media/ephemeral/awe-server/"
+/usr/bin/docker run --rm --name awe-server-mongodb -v ${DATADIR}mongodb/:/data/db --expose=27017 mgrast/mongodb /usr/bin/mongod
 ```
 
 Get AWE server configuration
 ```bash
-/usr/bin/curl -o /media/ephemeral/awe-server/awe-server.cfg https://raw.githubusercontent.com/MG-RAST/AWE/master/templates/awes.cfg.template
+/usr/bin/curl -o ${DATADIR}awe-server.cfg https://raw.githubusercontent.com/MG-RAST/AWE/master/templates/awes.cfg.template
 ```
 
 Start AWE server
 ```bash
 export TITLE="my server"
 export PUBLIC_IPV4=<PUBLIC IP>
-docker run --rm --name awe-server -p 80:80 -p 8001:8001 -v /media/ephemeral/awe-server/awe-server.cfg:/awe-config/awe-server.cfg -v /media/ephemeral/awe-server-%i/data/:/mnt/data/awe/ --link=awe-server-mongodb:mongodb mgrast/awe /gopath/bin/awe-server --hosts=mongodb --debuglevel=1 --conf=/awe-config/awe-server.cfg --use_app_defs=yes --site-port=80 --api-port=8001 --api-url=http://${PUBLIC_IPV4}:8001 --site-url=http://${PUBLIC_IPV4}:80 --title=${TITLE}
+docker run --rm --name awe-server -p 80:80 -p 8001:8001 -v ${DATADIR}awe-server.cfg:/awe-config/awe-server.cfg -v ${DATADIR}data/:/mnt/data/awe/ --link=awe-server-mongodb:mongodb mgrast/awe /gopath/bin/awe-server --hosts=mongodb --debuglevel=1 --conf=/awe-config/awe-server.cfg --use_app_defs=yes --site-port=80 --api-port=8001 --api-url=http://${PUBLIC_IPV4}:8001 --site-url=http://${PUBLIC_IPV4}:80 --title=${TITLE}
 ```
 Comments:<br>
 port 80: AWE server monitor<br>
