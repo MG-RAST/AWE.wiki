@@ -30,7 +30,8 @@ sudo docker pull mgrast/awe
 sudo docker pull mgrast/mongodb # only needed for AWE server
 ```
 
-**Optional:**<br> You can also build the image on you own from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
+## Optional: Build image from Dockerfile
+You can also build the image on you own from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
 
 AWE worker and AWE server:
 [https://github.com/MG-RAST/AWE/tree/master/dockerfiles/awe](https://github.com/MG-RAST/AWE/tree/master/dockerfiles/awe)
@@ -42,8 +43,8 @@ Example to build image:
 ```shell
 docker build -t mgrast/awe:latest https://raw.githubusercontent.com/MG-RAST/AWE/master/dockerfiles/awe/Dockerfile
 ```
-## Binaries
-Either download binaries for the latest tagged version from github [https://github.com/MG-RAST/AWE/releases/latest)](https://github.com/MG-RAST/AWE/releases/latest), or extract the very latest version from the Dockerimage:
+## Optional: Binaries
+If you need binaries, either download binaries for the latest tagged version from github [https://github.com/MG-RAST/AWE/releases/latest)](https://github.com/MG-RAST/AWE/releases/latest), or extract the very latest version from the Dockerimage:
 
 ```bash
 docker create --name awe mgrast/awe
