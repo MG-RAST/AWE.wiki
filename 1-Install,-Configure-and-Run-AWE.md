@@ -168,6 +168,8 @@ party -d vendor -c -u
 ```
 ```bash
 #!/bin/bash
+set -e
+set -x
 
 sudo apt-get update && sudo apt-get -y install docker.io
 
@@ -175,10 +177,8 @@ sudo apt-get update && sudo apt-get -y install docker.io
 
 sleep 2
 
-sudo bash
-
 export EPHEMERAL="/mnt"
-mkdir $EPHEMERAL/tmp/
+mkdir -p $EPHEMERAL/tmp/
 
 # export EPHERMERAL="/media/ephemeral/"
 
@@ -193,7 +193,9 @@ sleep 4
 
 export DATADIR=/mnt/awe-client/
 mkdir -p ${DATADIR}
+
 /usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=${AWE_SERVER} --group=${GROUP} --supported_apps=*
 
+#this step is optional:
 echo "/usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=${AWE_SERVER} --group=${GROUP} --supported_apps=*" >> /etc/rc.local
 ```
