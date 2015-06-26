@@ -166,24 +166,32 @@ cd AWE
 go get -v github.com/mjibson/party
 party -d vendor -c -u
 ```
+
+# User-data file for VMs
+Can be used to conveniently start multiple AWE worker instance in the cloud. Requires recent Ubuntu image.
+
 ```bash
 #!/bin/bash
 set -e
 set -x
 
-sudo apt-get update && sudo apt-get -y install docker.io
+export AWE_SERVER="<server-address:port>"
+export GROUP="docker"
+export EPHEMERAL="/mnt"
+export DATADIR=${EPHEMERAL}/awe-client/
 
-# move docker location to /mnt/
+apt-get update && sudo apt-get -y install docker.io
+
+# move docker location to EPHEMERAL
 
 sleep 2
 
-export EPHEMERAL="/mnt"
-mkdir -p $EPHEMERAL/tmp/
+mkdir -p ${EPHEMERAL}/tmp/
 
 # export EPHERMERAL="/media/ephemeral/"
 
-echo 'export TMPDIR='$EPHEMERAL'/tmp/' >> /etc/default/docker.io
-echo 'export DOCKER_OPTS="-g='$EPHEMERAL'/docker"' >> /etc/default/docker.io
+echo 'export TMPDIR='${EPHEMERAL}'/tmp/' >> /etc/default/docker.io
+echo 'export DOCKER_OPTS="-g='${EPHEMERAL}'/docker"' >> /etc/default/docker.io
 
 sleep 2
 
@@ -191,11 +199,10 @@ sleep 2
 
 sleep 4
 
-export DATADIR=/mnt/awe-client/
 mkdir -p ${DATADIR}
 
-/usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=${AWE_SERVER} --group=${GROUP} --supported_apps=*
+/usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=${AWE_SERVER} --group=${GROUP} --debug_level=1 --auto_clean_dir=false --supported_apps=*
 
-#this step is optional:
-echo "/usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=${AWE_SERVER} --group=${GROUP} --supported_apps=*" >> /etc/rc.local
+#this step is optional (better would be upstart or systemd unit):
+#echo "/usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=${AWE_SERVER} --group=${GROUP} --debug_level=1 --auto_clean_dir=false --supported_apps=*" >> /etc/rc.local
 ```
