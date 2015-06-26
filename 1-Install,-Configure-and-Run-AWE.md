@@ -175,34 +175,32 @@ Can be used to conveniently start multiple AWE worker instance in the cloud. Req
 set -e
 set -x
 
+# configuration
 export AWE_SERVER="<server-address:port>"
 export GROUP="docker"
 export EPHEMERAL="/mnt"
+# or export EPHERMERAL="/media/ephemeral/"
 export DATADIR=${EPHEMERAL}/awe-client/
 
+
+# install docker
 apt-get update && sudo apt-get -y install docker.io
+sleep 2
 
 # move docker location to EPHEMERAL
-
-sleep 2
-
+# the default location for Docker to store images may not have enough space:
 mkdir -p ${EPHEMERAL}/tmp/
-
-# export EPHERMERAL="/media/ephemeral/"
-
 echo 'export TMPDIR='${EPHEMERAL}'/tmp/' >> /etc/default/docker.io
 echo 'export DOCKER_OPTS="-g='${EPHEMERAL}'/docker"' >> /etc/default/docker.io
-
-sleep 2
-
 /usr/sbin/service docker.io restart
-
 sleep 4
 
+# Create directory for awe-worker data:
 mkdir -p ${DATADIR}
 
+# Run awe-worker:
 /usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=${AWE_SERVER} --group=${GROUP} --debug_level=1 --auto_clean_dir=false --supported_apps=*
 
-#this step is optional (better would be upstart or systemd unit):
+#Start awe-worker on reboots. This step is optional (better would be upstart or systemd unit), thus it is commented:
 #echo "/usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=${AWE_SERVER} --group=${GROUP} --debug_level=1 --auto_clean_dir=false --supported_apps=*" >> /etc/rc.local
 ```
