@@ -1,5 +1,12 @@
+
+The recommended installation method for AWE is with Docker (Section 1), but you can also run AWE without Docker (Section 0). 
+
+# 0. Install AWE (without Docker) 
+
+
+
 # 1. Install Docker
-The recommended installation method for AWE is with Docker. Alternatively you can run the AWE binaries directly. If you prefer a manual installation please use our Dockerfiles for instructions. Note that these Dockerfiles create statically compiled binaries that you can easily extract. (Also note that the AWE worker binary is named awe-client.) 
+If you prefer a manual installation please use our Dockerfiles for instructions. Note that these Dockerfiles create statically compiled binaries that you can easily extract. (Also note that the AWE worker binary is named awe-client.) 
 
 To install Docker, e.g. using ubuntu:
 
