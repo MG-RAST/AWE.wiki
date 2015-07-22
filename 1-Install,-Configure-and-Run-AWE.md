@@ -102,7 +102,7 @@ docker cp awe:/gopath/bin/awe-client .
 
 # 3. Run AWE
 ## 3.1 AWE worker
-This example assumes you run the AWE worker in a container. The AWE worker will store files on the host in the DATADIR directory. Do not forget to specifiy the AWE server url. Here the AWE worker is completely configured by command line parameters and does not need a configuration file.  This command will run AWE worker as a demonized container:
+This example assumes you run the AWE worker in a container. If you do not use Docker, ignore the line that starts with "docker run". The AWE worker will store files on the host in the DATADIR directory. Do not forget to specifiy the AWE server url. Here the AWE worker is completely configured by command line parameters and does not need a configuration file.  This command will run AWE worker as a demonized container:
 
 ```bash
 export DATADIR=/media/ephemeral/awe-client/
@@ -136,7 +136,7 @@ You can configure the AWE server with a configuration file and via command line 
 /usr/bin/curl -o ${DATADIR}awe-server.cfg https://raw.githubusercontent.com/MG-RAST/AWE/master/templates/awes.cfg.template
 ```
 
-This is the command to start the AWE server. If you do not use, ignore the following line that starts with "docker run":
+This is the command to start the AWE server. If you do not use Docker, ignore the line that starts with "docker run":
 ```bash
 export TITLE="my server"
 export PUBLIC_IPV4=<PUBLIC IP>
