@@ -42,6 +42,9 @@ ${GOPATH}/bin/awe-client --help
 ${GOPATH}/bin/awe-client --show_git_commit_hash
 ```
 
+Continue with [https://github.com/MG-RAST/AWE/wiki/1-Install,-Configure-and-Run-AWE#3-run-awe](Section 3).
+
+
 # 1. Install Docker
 If you prefer a manual installation please use our Dockerfiles for instructions. Note that these Dockerfiles create statically compiled binaries that you can easily extract. (Also note that the AWE worker binary is named awe-client.) 
 
