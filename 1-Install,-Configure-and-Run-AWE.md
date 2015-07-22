@@ -3,7 +3,7 @@ The recommended installation method for AWE is with Docker (Section 1), but you 
 
 # 0. Install AWE (without Docker) 
 
-## prerequisite software
+## Prerequisite software
 ```bash
 sudo apt-get -y install mongodb-server bzr make gcc mercurial git
 ```
