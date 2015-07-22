@@ -42,7 +42,7 @@ ${GOPATH}/bin/awe-client --help
 ${GOPATH}/bin/awe-client --show_git_commit_hash
 ```
 
-Continue with [https://github.com/MG-RAST/AWE/wiki/1-Install,-Configure-and-Run-AWE#3-run-awe](Section 3).
+Continue with [Section 3](1-Install,-Configure-and-Run-AWE#3-run-awe).
 
 
 # 1. Install Docker
