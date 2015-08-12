@@ -97,6 +97,7 @@ If you need binaries, either download binaries for the latest tagged version fro
 docker create --name awe mgrast/awe
 docker cp awe:/gopath/bin/awe-server .
 docker cp awe:/gopath/bin/awe-client .
+docker rm awe
 ```
 
 
