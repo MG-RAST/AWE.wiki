@@ -1,13 +1,17 @@
 1. [[Job management APIs|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-1-job-management-apis]]
 2. [[Workunit related API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-2-workunit-apis]]
 3. [[Client management API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-3-client-management-apis]]
-4. [[Admin tools API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-4-admin-tools-apis]]
+4. [[Queue related API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-4-admin-tools-apis]]
 
 ### 1. Job management APIs
 
 * Job submission
 
 <code>curl ［-H "Datatoken: $TokenString"] -X POST -F upload=@job_script http://\<awe_api_url\>/job</code>
+
+* Job import
+
+<code>curl ［-H "Datatoken: $TokenString"] -X POST -F import=@job_document http://\<awe_api_url\>/job</code>
 
 * Show all jobs 
 
@@ -68,17 +72,21 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 * Set job state as deleted, 'full' option deletes job from mongodb and filesystem
 
 <code>curl -X DELETE http://\<awe_api_url\>/job/\<job_id\></code>
+
 <code>curl -X DELETE http://\<awe_api_url\>/job/\<job_id\>?full</code>
 
 * Delete all suspended jobs
 
 <code>curl -X DELETE http://\<awe_api_url\>/job?suspend</code>
+
 <code>curl -X DELETE http://\<awe_api_url\>/job?suspend&full</code>
 
 * Delete all zombie jobs (“in-progress” jobs in mongodb but not in the queue)
 			
 <code>curl -X DELETE http://\<awe_api_url\>/job?zombie</code>
+
 <code>curl -X DELETE http://\<awe_api_url\>/job?zombie&full</code>
+
 
 ###2. Workunit APIs
 
@@ -109,6 +117,7 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 * view stderr of one workunit (need client side config: [Client] print_app_msg=True)
 
 <code>curl -X GET http://\<awe_api_url\>/work/\<work_id\>?report=stderr</code>
+
 
 ### 3. Client management APIs:
 
@@ -147,3 +156,32 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 * Resume a client
 
 <code>curl -X PUT http://\<awe_api_url\>/client/\<client_id\>?resume</code>
+
+
+### 4. Queue related APIs
+
+* Queue summary, 'json' option for json format
+
+<code>curl -X GET http://\<awe_api_url\>/queue</code>
+
+<code>curl -X GET http://\<awe_api_url\>/queue?json</code>
+
+* Job queue details, requires admin authorization
+
+<code>curl -X GET http://\<awe_api_url\>/queue?job</code>
+
+* Task queue details, requires admin authorization
+
+<code>curl -X GET http://\<awe_api_url\>/queue?task</code>
+
+* Workunit queue details, requires admin authorization
+
+<code>curl -X GET http://\<awe_api_url\>/queue?work</code>
+
+* Client queue details, requires admin authorization
+
+<code>curl -X GET http://\<awe_api_url\>/queue?client</code>
+
+* Event code descriptions
+
+<code>curl -X GET http://\<awe_api_url\>/event</code>
