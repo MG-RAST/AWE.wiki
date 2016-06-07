@@ -1,7 +1,7 @@
 1. [[Job management APIs|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-1-job-management-apis]]
 2. [[Workunit related API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-2-workunit-apis]]
 3. [[Client management API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-3-client-management-apis]]
-
+4. [[Admin tools API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-4-admin-tools-apis]]
 
 ### 1. Job management APIs
 
@@ -35,7 +35,7 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 
 * Query jobs by fields
 
-<code>curl -X GET http://\<awe_api_url\>/job?query&state=\<in-progress|completed\>&info.project=xxx&info.user=xxx&...[?limit=25&offset=0&order=updatetime&direction=desc]</code>
+<code>curl -X GET http://\<awe_api_url\>/job?query&state=\<in-progress|completed\>&info.project=xxx&info.user=xxx&...[?limit=25&offset=0&order=updatetime&direction=desc&distinct=xxx]</code>
 
 * Suspend an in-progress job
 
@@ -49,31 +49,36 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 
 <code>curl -X PUT http://\<awe_api_url\>/job?resumeall</code>
 
-* Re-submit a job from mongodb
+* Recover a job from mongodb missing from queue
 
-<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?resubmit</code>
+<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?recover</code>
 
-* Recompute a job from task i, the downstream tasks of i will all be recomputed
+* Recompute a job from task i, the successive / downstream tasks of i will all be recomputed
 
 <code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?recompute=\<int\></code>
+
+* Resubmit a job, re-start from the beginning, all tasks will be computed
+
+<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?resubmit</code>
 
 * Change the clientgroup attribute of the job
 
 <code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?clientgroup=\<new_cliengroup\></code>
 
-* Delete a job
+* Set job state as deleted, 'full' option deletes job from mongodb and filesystem
 
 <code>curl -X DELETE http://\<awe_api_url\>/job/\<job_id\></code>
+<code>curl -X DELETE http://\<awe_api_url\>/job/\<job_id\>?full</code>
 
 * Delete all suspended jobs
 
 <code>curl -X DELETE http://\<awe_api_url\>/job?suspend</code>
+<code>curl -X DELETE http://\<awe_api_url\>/job?suspend&full</code>
 
 * Delete all zombie jobs (“in-progress” jobs in mongodb but not in the queue)
 			
 <code>curl -X DELETE http://\<awe_api_url\>/job?zombie</code>
-
-
+<code>curl -X DELETE http://\<awe_api_url\>/job?zombie&full</code>
 
 ###2. Workunit APIs
 
