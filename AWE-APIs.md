@@ -182,6 +182,14 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 
 <code>curl -X GET http://\<awe_api_url\>/queue?client</code>
 
+* Suspend queue, requires admin authorization
+
+<code>curl -X PUT http://\<awe_api_url\>/queue?suspend</code>
+
+* Resume queue, requires admin authorization
+
+<code>curl -X PUT http://\<awe_api_url\>/queue?resume</code>
+
 * Event code descriptions
 
 <code>curl -X GET http://\<awe_api_url\>/event</code>
