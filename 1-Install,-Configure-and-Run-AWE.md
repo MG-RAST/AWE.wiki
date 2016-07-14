@@ -88,7 +88,8 @@ MongoDB:
 
 Example to build image:
 ```shell
-docker build -t mgrast/awe:latest https://raw.githubusercontent.com/MG-RAST/AWE/master/dockerfiles/awe/Dockerfile
+export TAG=`date +"%Y%m%d.%H%M"`
+docker build --force-rm --no-cache --rm -t mgrast/awe:$TAG https://raw.githubusercontent.com/MG-RAST/AWE/master/dockerfiles/awe/Dockerfile
 ```
 ## Optional: Binaries
 If you need binaries, either download binaries for the latest tagged version from github [https://github.com/MG-RAST/AWE/releases/latest)](https://github.com/MG-RAST/AWE/releases/latest), or extract the very latest version from the Dockerimage:
