@@ -37,6 +37,10 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 
 <code>curl -X GET http://\<awe_api_url\>/job/\<job_id\></code>
 
+* Show one job report with specific job id
+
+<code>curl -X GET http://\<awe_api_url\>/job/\<job_id\>?report</code>
+
 * Query jobs by fields
 
 <code>curl -X GET http://\<awe_api_url\>/job?query&state=\<in-progress|completed\>&info.project=xxx&info.user=xxx&...[?limit=25&offset=0&order=updatetime&direction=desc&distinct=xxx]</code>
