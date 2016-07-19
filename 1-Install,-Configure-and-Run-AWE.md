@@ -81,23 +81,22 @@ sudo docker pull mgrast/mongodb # only needed for AWE server
 You can also build the image on you own from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
 
 AWE worker and AWE server:
-[https://github.com/MG-RAST/AWE/tree/master/dockerfiles/awe](https://github.com/MG-RAST/AWE/tree/master/dockerfiles/awe)
-
-MongoDB:
-[https://github.com/MG-RAST/AWE/tree/master/dockerfiles/mongodb](https://github.com/MG-RAST/AWE/tree/master/dockerfiles/mongodb)
+[https://github.com/MG-RAST/AWE/tree/master/Dockerfile](https://github.com/MG-RAST/AWE/tree/master/Dockerfile)
 
 Example to build image:
 ```shell
 export TAG=`date +"%Y%m%d.%H%M"`
-docker build --force-rm --no-cache --rm -t mgrast/awe:$TAG https://raw.githubusercontent.com/MG-RAST/AWE/master/dockerfiles/awe/Dockerfile
+git clone https://github.com/MG-RAST/AWE.git
+cd AWE
+docker build --force-rm --no-cache --rm -t mgrast/awe:$TAG .
 ```
 ## Optional: Binaries
 If you need binaries, either download binaries for the latest tagged version from github [https://github.com/MG-RAST/AWE/releases/latest)](https://github.com/MG-RAST/AWE/releases/latest), or extract the very latest version from the Dockerimage:
 
 ```bash
 docker create --name awe mgrast/awe
-docker cp awe:/gopath/bin/awe-server .
-docker cp awe:/gopath/bin/awe-client .
+docker cp awe:/go/bin/awe-server .
+docker cp awe:/go/bin/awe-client .
 docker rm awe
 ```
 
