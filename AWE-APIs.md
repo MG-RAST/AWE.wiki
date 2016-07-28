@@ -43,7 +43,7 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 
 * Query jobs by fields
 
-<code>curl -X GET http://\<awe_api_url\>/job?query&state=\<in-progress|completed\>&info.project=xxx&info.user=xxx&...[?limit=25&offset=0&order=updatetime&direction=desc&distinct=xxx]</code>
+<code>curl -X GET http://\<awe_api_url\>/job?query&state=\<in-progress|completed\>&info.project=xxx&info.user=xxx&...[?limit=25&offset=0&order=updatetime&direction=desc&distinct=xxx&date_start=2000-01-01&date_end=2010-01-01]</code>
 
 * Suspend an in-progress job
 
