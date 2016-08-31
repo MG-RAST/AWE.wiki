@@ -108,13 +108,13 @@ This example assumes you run the AWE worker in a container. If you do not use Do
 ```bash
 export DATADIR=/media/ephemeral/awe-client/
 mkdir -p ${DATADIR}
-/usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe \
+docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe \
 /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=<awe_server> --group=docker --supported_apps=*
 ```
 
 To run in foreground replace "-d" with "-t -i --rm" 
 ```bash
-/usr/bin/docker run -t -i --rm --name ...
+docker run -t -i --rm --name ...
 ```
 
 Verify the container is running:
@@ -129,7 +129,7 @@ The AWE server requires a Mongodb instance. On ubuntu the mongo server should al
 
 ```bash
 export DATADIR="/media/ephemeral/awe-server/"
-/usr/bin/docker run --rm --name awe-server-mongodb -v ${DATADIR}mongodb/:/data/db --expose=27017 mongo mongod --dbpath /data/db
+docker run --rm --name awe-server-mongodb -v ${DATADIR}mongodb/:/data/db --expose=27017 mongo mongod --dbpath /data/db
 ```
 
 You can configure the AWE server with a configuration file and via command line options. You can start with out template config file for the AWE server and then make changes: 
