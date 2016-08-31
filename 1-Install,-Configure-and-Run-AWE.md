@@ -132,7 +132,7 @@ export DATADIR="/media/ephemeral/awe-server/"
 docker run --rm --name awe-server-mongodb -v ${DATADIR}mongodb/:/data/db --expose=27017 mongo mongod --dbpath /data/db
 ```
 
-You can configure the AWE server with a configuration file and via command line options. You can start with out template config file for the AWE server and then make changes: 
+You can configure the AWE server with a configuration file and via command line options. You can start with a template config file for the AWE server and then make changes: 
 ```bash
 /usr/bin/curl -o ${DATADIR}awe-server.cfg https://raw.githubusercontent.com/MG-RAST/AWE/master/templates/awes.cfg.template
 ```
