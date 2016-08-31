@@ -86,7 +86,7 @@ AWE worker and AWE server:
 Example to build image:
 ```shell
 export TAG=`date +"%Y%m%d.%H%M"`
-git clone https://github.com/MG-RAST/AWE.git
+git clone --recursive https://github.com/MG-RAST/AWE.git
 cd AWE
 docker build --force-rm --no-cache --rm -t mgrast/awe:$TAG .
 ```
