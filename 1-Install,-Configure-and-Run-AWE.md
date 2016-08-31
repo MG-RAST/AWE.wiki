@@ -74,7 +74,7 @@ sudo service docker.io restart
 Download AWE image from DockerHub:
 ```bash
 sudo docker pull mgrast/awe
-sudo docker pull mgrast/mongodb # only needed for AWE server
+sudo docker pull mongodb # only needed for AWE server
 ```
 
 ## Optional: Build image from Dockerfile
