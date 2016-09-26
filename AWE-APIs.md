@@ -138,6 +138,18 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 
 <code>curl -X GET http://\<awe_api_url\>/client?busy</code>
 
+* View all clients in clientgroup
+
+<code>curl -X GET http://\<awe_api_url\>/client?group=\<name\></code>
+
+* View all clients by status
+
+<code>curl -X GET http://\<awe_api_url\>/client?status=\<client status\></code>
+
+* View all clients with a given app
+
+<code>curl -X GET http://\<awe_api_url\>/client?app=\<app in list\></code>
+
 * View a client
 
 <code>curl -X GET http://\<awe_api_url\>/client/\<client_id\></code>
@@ -186,6 +198,10 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 * Client queue details, requires admin authorization
 
 <code>curl -X GET http://\<awe_api_url\>/queue?client</code>
+
+* View running jobs for given clientgroup, requires clientgroup authorization
+
+<code>curl -X GET http://\<awe_api_url\>/queue?clientgroup=\<group name\></code>
 
 * Suspend queue, requires admin authorization
 
