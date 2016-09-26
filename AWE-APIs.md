@@ -1,7 +1,8 @@
 1. [[Job management APIs|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-1-job-management-apis]]
 2. [[Workunit related API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-2-workunit-apis]]
 3. [[Client management API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-3-client-management-apis]]
-4. [[Queue related API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-4-admin-tools-apis]]
+4. [[Queue related API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-4-queue-management-apis]]
+5. [[Logging related API|https://github.com/MG-RAST/AWE/wiki/AWE-APIs#wiki-5-logger-management-apis]]
 
 ### 1. Job management APIs
 
@@ -92,7 +93,7 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 <code>curl -X DELETE http://\<awe_api_url\>/job?zombie&full</code>
 
 
-###2. Workunit APIs
+### 2. Workunit APIs
 
 * view a workunit (Highlighted ones are called only by awe-clients)
 
@@ -162,7 +163,7 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 <code>curl -X PUT http://\<awe_api_url\>/client/\<client_id\>?resume</code>
 
 
-### 4. Queue related APIs
+### 4. Queue management APIs
 
 * Queue summary, 'json' option for json format
 
@@ -194,6 +195,17 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 
 <code>curl -X PUT http://\<awe_api_url\>/queue?resume</code>
 
+
+### 5. Logger management APIs
+
 * Event code descriptions
 
-<code>curl -X GET http://\<awe_api_url\>/event</code>
+<code>curl -X GET http://\<awe_api_url\>/logger?event</code>
+
+* View debug logging level
+
+<code>curl -X GET http://\<awe_api_url\>/logger?debug</code>
+
+* Set debug logging level
+
+<code>curl -X PUT http://\<awe_api_url\>/logger?debug=[0|1|2|3]</code>
