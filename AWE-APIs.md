@@ -74,6 +74,18 @@ This API returns a page of job objects and total counts. Use limit & offset to c
 
 <code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?clientgroup=\<new_cliengroup\></code>
 
+* Change the pipeline attribute of the job
+
+<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?pipeline=\<new_pipeline\></code>
+
+* Change the priority attribute of the job
+
+<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?priority=\<new_priority\></code>
+
+* Change the expiration attribute of the job, does not get deleted until completed
+
+<code>curl -X PUT http://\<awe_api_url\>/job/\<job_id\>?expiration=\<new_expiration\></code>
+
 * Set job state as deleted, 'full' option deletes job from mongodb and filesystem
 
 <code>curl -X DELETE http://\<awe_api_url\>/job/\<job_id\></code>
