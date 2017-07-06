@@ -35,18 +35,18 @@ echo ${GITHASH}
 go get -ldflags "-X github.com/MG-RAST/AWE/lib/conf.GIT_COMMIT_HASH ${GITHASH}" github.com/MG-RAST/AWE/...
 ```
 
-Both awe-server and awe-client binaries are compiled at this point. Test with:
+Both awe-server and awe-worker binaries are compiled at this point. Test with:
 
 ```bash
-${GOPATH}/bin/awe-client --help
-${GOPATH}/bin/awe-client --show_git_commit_hash
+${GOPATH}/bin/awe-worker --help
+${GOPATH}/bin/awe-worker --show_git_commit_hash
 ```
 
 Continue with [Section 3](1-Install,-Configure-and-Run-AWE#3-run-awe).
 
 
 # 1. Install Docker
-If you prefer a manual installation please use our Dockerfiles for instructions. Note that these Dockerfiles create statically compiled binaries that you can easily extract. (Also note that the AWE worker binary is named awe-client.) 
+If you prefer a manual installation please use our Dockerfiles for instructions. Note that these Dockerfiles create statically compiled binaries that you can easily extract. (Also note that the AWE worker binary is named awe-worker.) 
 
 To install Docker, e.g. using ubuntu:
 
@@ -96,7 +96,7 @@ If you need binaries, either download binaries for the latest tagged version fro
 ```bash
 docker create --name awe mgrast/awe
 docker cp awe:/go/bin/awe-server .
-docker cp awe:/go/bin/awe-client .
+docker cp awe:/go/bin/awe-worker .
 docker rm awe
 ```
 
@@ -106,10 +106,10 @@ docker rm awe
 This example assumes you run the AWE worker in a container. If you do not use Docker, ignore the line that starts with "docker run". The AWE worker will store files on the host in the DATADIR directory. Do not forget to specifiy the AWE server url. Here the AWE worker is completely configured by command line parameters and does not need a configuration file.  This command will run AWE worker as a demonized container:
 
 ```bash
-export DATADIR=/media/ephemeral/awe-client/
+export DATADIR=/media/ephemeral/awe-worker/
 mkdir -p ${DATADIR}
-docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe \
-/gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=<awe_server> --group=docker --supported_apps=*
+docker run -d --name awe-worker -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe \
+/gopath/bin/awe-worker --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=<awe_server> --group=docker --supported_apps=*
 ```
 
 To run in foreground replace "-d" with "-t -i --rm" 
@@ -231,7 +231,7 @@ export AWE_SERVER="<server-address:port>" # include http://
 export GROUP="docker"
 export EPHEMERAL="/mnt"
 # or export EPHERMERAL="/media/ephemeral/"
-export DATADIR=${EPHEMERAL}/awe-client/
+export DATADIR=${EPHEMERAL}/awe-worker/
 export WORKERNAME=""
 
 # Detect IP and set worker name
@@ -253,8 +253,8 @@ sleep 4
 mkdir -p ${DATADIR}
 
 # Run awe-worker:
-/usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=${AWE_SERVER} --group=${GROUP} --debuglevel=1 --auto_clean_dir=false --supported_apps=*
+/usr/bin/docker run -d --name awe-worker -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-worker --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=${AWE_SERVER} --group=${GROUP} --debuglevel=1 --auto_clean_dir=false --supported_apps=*
 
 #Start awe-worker on reboots. This step is optional (better would be upstart or systemd unit), thus it is commented:
-#echo "/usr/bin/docker run -d --name awe-client -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-client --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=${AWE_SERVER} --name=${WORKERNAME}--group=${GROUP} --debuglevel=1 --auto_clean_dir=false --supported_apps=*" >> /etc/rc.local
+#echo "/usr/bin/docker run -d --name awe-worker -v /var/run/docker.sock:/var/run/docker.sock -v ${DATADIR}:${DATADIR}  mgrast/awe /gopath/bin/awe-worker --data=${DATADIR}/data --logs=${DATADIR}/logs --workpath=${DATADIR}/work  --serverurl=${AWE_SERVER} --name=${WORKERNAME}--group=${GROUP} --debuglevel=1 --auto_clean_dir=false --supported_apps=*" >> /etc/rc.local
 ```
