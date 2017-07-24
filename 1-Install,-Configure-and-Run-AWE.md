@@ -94,7 +94,7 @@ docker build --force-rm --no-cache --rm -t mgrast/awe:$TAG .
 If you need binaries, either download binaries for the latest tagged version from github [https://github.com/MG-RAST/AWE/releases/latest)](https://github.com/MG-RAST/AWE/releases/latest), or extract the very latest version from the Dockerimage:
 
 ```bash
-docker create --name awe mgrast/awe
+docker create --name awe mgrast/awe:$TAG
 docker cp awe:/go/bin/awe-server .
 docker cp awe:/go/bin/awe-worker .
 docker rm awe
