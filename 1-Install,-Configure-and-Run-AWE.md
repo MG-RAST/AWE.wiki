@@ -1,5 +1,5 @@
 
-The recommended installation method for AWE is with Docker. The AWE-binaries in our Docker images statically compiled, which means you can take the binaries from the Docker images and run AWE without Docker containers. Instructions are in Section 2.
+The recommended installation method for AWE is with Docker. The AWE-binaries in the AWE Docker images are statically compiled, which means binaries can be copied from the Docker images and executed without Docker containers. Instructions are in Section 2.
 
 # 1. Install Docker
 See Docker website for platform specific instructions:
