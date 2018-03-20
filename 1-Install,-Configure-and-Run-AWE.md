@@ -1,51 +1,11 @@
 
-The recommended installation method for AWE is with Docker (Section 1), but you can also run AWE without Docker (Section 0). 
-
-# 0. Install AWE (without Docker) 
-
-## Prerequisite software
-```bash
-sudo apt-get -y install mongodb-server bzr make gcc mercurial git
-```
-Note that mongodb-server is only needed for the AWE server.
-
-## Golang
-```bash
-apt-get install golang
-```
-or
-```bash
-cd ~
-mkdir -p ~/gopath
-hg clone -u release https://code.google.com/p/go
-cd ~/go/src ./all.bash
-export GOPATH=/home/<user>/gopath
-export PATH=$PATH:/home/<user>/go/bin:/home/<user>/gopath/bin
-export PATH=$PATH:${GOPATH}/src/github.com/MG-RAST/AWE/utils
-```
-## Compile AWE
-
-```bash
-go get github.com/MG-RAST/AWE/...
-```
-or, if you want to include the git commit number in the binary
-```bash
-export GITHASH=$(git -C ${GOPATH}/src/github.com/MG-RAST/AWE rev-parse HEAD)
-echo ${GITHASH}
-go get -ldflags "-X github.com/MG-RAST/AWE/lib/conf.GIT_COMMIT_HASH ${GITHASH}" github.com/MG-RAST/AWE/...
-```
-
-Both awe-server and awe-worker binaries are compiled at this point. Test with:
-
-```bash
-${GOPATH}/bin/awe-worker --help
-${GOPATH}/bin/awe-worker --show_git_commit_hash
-```
-
-Continue with [Section 3](1-Install,-Configure-and-Run-AWE#3-run-awe).
-
+The recommended installation method for AWE is with Docker. The AWE-binaries in our Docker images statically compiled, which means you can take the binaries from the Docker images and run AWE without Docker containers. Instructions are in Section 2.
 
 # 1. Install Docker
+See Docker website for platform specific instructions:
+
+[https://www.docker.com/get-docker](https://www.docker.com/get-docker)
+
 If you prefer a manual installation please use our Dockerfiles for instructions. Note that these Dockerfiles create statically compiled binaries that you can easily extract. (Also note that the AWE worker binary is named awe-worker.) 
 
 To install Docker, e.g. using ubuntu:
@@ -73,25 +33,23 @@ sudo service docker.io restart
 # 2. Get AWE Docker image / binaries
 Download AWE image from DockerHub:
 ```bash
-sudo docker pull mgrast/awe
-sudo docker pull mongo # only needed for AWE server
+docker pull mgrast/awe
+docker pull mgrast/awe-worker
+docker pull mongo # only needed for AWE server
 ```
 
 ## Optional: Build image from Dockerfile
-You can also build the image on you own from Dockerfiles. The Dockerfiles for AWE worker and AWE server can be found here:
-
-AWE worker and AWE server:
-[https://github.com/MG-RAST/AWE/tree/master/Dockerfile](https://github.com/MG-RAST/AWE/tree/master/Dockerfile)
+You can also build the image on your own from the Dockerfiles. 
 
 Example to build image:
 ```shell
 export TAG=`date +"%Y%m%d.%H%M"`
 git clone --recursive https://github.com/MG-RAST/AWE.git
 cd AWE
-docker build --force-rm --no-cache --rm -t mgrast/awe:$TAG .
+docker build --no-cache -t mgrast/awe:$TAG .
 ```
 ## Optional: Binaries
-If you need binaries, either download binaries for the latest tagged version from github [https://github.com/MG-RAST/AWE/releases/latest)](https://github.com/MG-RAST/AWE/releases/latest), or extract the very latest version from the Dockerimage:
+If you need binaries, either download binaries for the latest tagged version from github [https://github.com/MG-RAST/AWE/releases/latest)](https://github.com/MG-RAST/AWE/releases/latest), or extract the very latest version from the Dockerimages:
 
 ```bash
 docker create --name awe mgrast/awe:$TAG
